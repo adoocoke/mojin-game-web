@@ -6,7 +6,7 @@ import { claimVoucherLogins, loadVouchers, voucherEventActive, VOUCHER_TASK_CAP 
 import { loadFishing, loadHarp, harpStageText, FISH_TASK_KILLS } from '@/game/fishing'
 import { loadBossPlay, regenQuota, dossierDoneCount, DOSSIER_TASKS, CARD_MAX, QUOTA_MAX } from '@/game/bossplay'
 import { WAR_REWARDS, claimWarReward, loadWarEvents, JD_TASKS, JD_BOX_NEED, jdStageUnlocked, claimJdTask, ZW_TASKS, ZW_BOX_NEED, zwStageUnlocked, claimZwTask, D0_REWARDS, claimD0, ZM_WAR_REWARDS, claimZmWar, markZmWarLogin, type WarEventId } from '@/game/warevents'
-import { TRICK_SHOP, PLAY_SHOP, LOGI_SHOP, redeemTrick, redeemPlay, redeemLogi, loadTrickster, grantCosmetic, addPlayTokens, addTrickTokens, addLogiVouchers, GLIMMER_REWARDS, markGlimmerLogin, claimGlimmer, INVITE_REWARDS, markInviteLogin, claimInvite, ZM_REWARDS, claimZm, WC_REWARDS, WORLDCUP_TEAMS, markWcLogin, claimWc, predictWcTeam, type TrickShopItem } from '@/game/trickster'
+import { TRICK_SHOP, PLAY_SHOP, LOGI_SHOP, redeemTrick, redeemPlay, redeemLogi, loadTrickster, grantCosmetic, addPlayTokens, addTrickTokens, addLogiVouchers, GLIMMER_REWARDS, markGlimmerLogin, claimGlimmer, INVITE_REWARDS, markInviteLogin, claimInvite, ZM_REWARDS, claimZm, WC_REWARDS, WORLDCUP_TEAMS, markWcLogin, claimWc, predictWcTeam, settleWcChampion, WC_CHAMPION, WC_FMVP, type TrickShopItem } from '@/game/trickster'
 import { loadHotpot, HOTPOT_BUNDLE_NEED, HOTPOT_DAILY_CAP } from '@/game/hotpot'
 import { loadBp, gainBpXp } from '@/game/battlepass'
 import { makeItem } from '@/game/data'
@@ -304,6 +304,37 @@ function WorldcupBlock({ onMsg }: { onMsg: (m: string) => void }) {
   )
 }
 
+/** 烽火世界杯·新王加冕：冠军竞猜结算（11/30-12/13，官方 11/30 官宣 RSG 夺冠） */
+function ChampionBlock({ onMsg }: { onMsg: (m: string) => void }) {
+  const ts = loadTrickster()
+  const picked = ts.wcTeam ? WORLDCUP_TEAMS.find(t => t.id === ts.wcTeam) : null
+  const champion = WORLDCUP_TEAMS.find(t => t.id === WC_CHAMPION)
+  return (
+    <div className="mt-2 rounded-lg border border-yellow-500/25 bg-yellow-500/5 px-2.5 py-2 space-y-1">
+      <div className="text-[10px] font-bold text-yellow-300">👑 总冠军：{champion?.name}（{champion?.region}赛区 · 106 分）· FMVP：{WC_FMVP}｜亚军 FL / 季军 IBG</div>
+      {!picked && <div className="text-[10px] text-zinc-400 pl-1">你在竞猜窗口内未锁定助威战队，无结算奖励。</div>}
+      {picked && ts.wcSettled && (
+        <div className="text-[10px] text-emerald-300 pl-1">✅ 竞猜奖励已结算{picked.id === WC_CHAMPION ? '——你命中了冠军！喷漆「新王加冕」与物流凭证 +8 已入账' : '——安慰奖物流凭证 +2 已入账'}</div>
+      )}
+      {picked && !ts.wcSettled && (
+        <div className="flex items-center gap-2 pl-1">
+          <span className="flex-1 text-[10px] text-zinc-300">🎯 你锁定的助威：{picked.name}（{picked.region}赛区）→ {picked.id === WC_CHAMPION ? '猜中可得物流凭证 ×8 + 喷漆「新王加冕」' : '未中可得安慰奖物流凭证 ×2'}</span>
+          <button
+            onClick={e => {
+              e.stopPropagation()
+              const res = settleWcChampion()
+              if (!res) return
+              notify()
+              onMsg(res.msg)
+            }}
+            className="shrink-0 rounded px-1.5 py-0.5 border border-yellow-500/60 bg-yellow-500/15 text-yellow-200 font-bold animate-pulse text-[10px]"
+          >结算</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /** 洲末周末五连·烽火侧：红运当头 / 洲末有米 / 洲末品枪（11/7-11/9） */
 function ZmBlock({ prefixes, onMsg }: { prefixes: string[]; onMsg: (m: string) => void }) {
   const ts = loadTrickster()
@@ -547,6 +578,7 @@ function EventCard({ ev, now, onMsg }: { ev: OfficialEventInfo; now: number; onM
         )}
         {ev.name === '阿萨拉邀约' && active && <InviteBlock onMsg={onMsg} />}
         {ev.name === '烽火世界杯·竞猜助威' && active && <WorldcupBlock onMsg={onMsg} />}
+        {ev.name === '烽火世界杯·新王加冕' && active && <ChampionBlock onMsg={onMsg} />}
         {ev.name === '红运当头' && active && <ZmBlock prefixes={['zm_hy']} onMsg={onMsg} />}
         {ev.name === '洲末有米' && active && <ZmBlock prefixes={['zm_ym']} onMsg={onMsg} />}
         {ev.name === '洲末品枪' && active && <ZmBlock prefixes={['zm_pg']} onMsg={onMsg} />}

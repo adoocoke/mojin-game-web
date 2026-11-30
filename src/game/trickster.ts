@@ -26,6 +26,8 @@ export const TRICK_WINDOWS = {
   zhoumo:    { start: '2026-11-07T00:00:00+08:00', end: '2026-11-09T23:59:59+08:00' }, // 洲末周末五连（红运当头/有米/畅玩/上分/品枪）
   // ===== 2026-11-12 公告批次 =====
   worldcup:  { start: '2026-11-12T00:00:00+08:00', end: '2026-11-29T23:59:59+08:00' }, // 烽火世界杯·竞猜助威（11/27-29 斯德哥尔摩）
+  // ===== 2026-11-30 公告批次 =====
+  worldcup_settle: { start: '2026-11-30T00:00:00+08:00', end: '2026-12-13T23:59:59+08:00' }, // 烽火世界杯·新王加冕（冠军竞猜结算窗口）
 } as const
 
 export type TrickWindowId = keyof typeof TRICK_WINDOWS
@@ -54,10 +56,11 @@ export interface TricksterSave {
   wcDays: string[]         // 烽火世界杯：累计登录日
   wcClaimed: string[]      // 烽火世界杯：已领取的奖励 id
   wcTeam: string | null    // 烽火世界杯：已锁定助威的冠军预测战队 id（锁定后不可改）
+  wcSettled: boolean       // 烽火世界杯：冠军竞猜奖励是否已结算（11/30 起）
 }
 
 function def(): TricksterSave {
-  return { tokens: 0, playTokens: 0, logiVouchers: 0, butterflies: 0, ravenTotal: 0, cosmetics: [], shopClaimed: [], glimmerDays: [], glimmerClaimed: [], inviteDays: [], inviteClaimed: [], zmRaids: 0, zmPgKills: 0, zmClaimed: [], wcDays: [], wcClaimed: [], wcTeam: null }
+  return { tokens: 0, playTokens: 0, logiVouchers: 0, butterflies: 0, ravenTotal: 0, cosmetics: [], shopClaimed: [], glimmerDays: [], glimmerClaimed: [], inviteDays: [], inviteClaimed: [], zmRaids: 0, zmPgKills: 0, zmClaimed: [], wcDays: [], wcClaimed: [], wcTeam: null, wcSettled: false }
 }
 
 export function loadTrickster(): TricksterSave {
@@ -103,6 +106,7 @@ export const COSMETIC_NAMES: Record<string, string> = {
   cos_action_clap: '动作「鼓掌」',
   cos_spray_worldcup: '喷漆「烽火助威」',
   cos_spray_dfwc: '喷漆「烽火世界杯」',
+  cos_spray_champion: '喷漆「新王加冕」',
 }
 
 // ===================== 捣蛋鬼商店（捣蛋代币兑换） =====================
@@ -432,4 +436,32 @@ export function predictWcTeam(teamId: string): { ok: boolean; msg: string } {
   if (!s.cosmetics.includes('cos_spray_worldcup')) s.cosmetics.push('cos_spray_worldcup')
   saveTrickster(s)
   return { ok: true, msg: `已锁定助威「${t.name}」（${t.region}赛区）！喷漆「烽火助威」已入收藏，冠军 11/29 揭晓后结算` }
+}
+
+// ===================== 烽火世界杯·冠军竞猜结算（官方 11/30 官宣） =====================
+// 赛果：RSG 106 分夺得 2026 瑞典烽火世界杯总冠军，FL 亚军、IBG 季军，4-6 名 SSG/ALL/FNC，FMVP RSG.luv
+export const WC_CHAMPION = 'rsg'
+export const WC_FMVP = 'RSG.luv'
+
+/**
+ * 冠军竞猜结算（窗口 11/30-12/13）：已锁定助威的玩家一次性结算。
+ * 猜中 RSG：物流凭证 ×8 + 喷漆「新王加冕」收藏；未猜中：参与安慰奖物流凭证 ×2。
+ * 返回结果文案；未参与竞猜/已结算/不在窗口内返回 null。
+ */
+export function settleWcChampion(): { hit: boolean; msg: string } | null {
+  if (!trickActive('worldcup_settle')) return null
+  const s = loadTrickster()
+  if (!s.wcTeam || s.wcSettled) return null
+  s.wcSettled = true
+  const hit = s.wcTeam === WC_CHAMPION
+  const t = WORLDCUP_TEAMS.find(w => w.id === s.wcTeam)
+  if (hit) {
+    s.logiVouchers += 8
+    if (!s.cosmetics.includes('cos_spray_champion')) s.cosmetics.push('cos_spray_champion')
+    saveTrickster(s)
+    return { hit: true, msg: `🎉 竞猜命中！你助威的「${t?.name ?? s.wcTeam}」以 106 分加冕 2026 瑞典烽火世界杯总冠军（FMVP：${WC_FMVP}）！奖励：物流凭证 +8、喷漆「新王加冕」已入收藏` }
+  }
+  s.logiVouchers += 2
+  saveTrickster(s)
+  return { hit: false, msg: `冠军属于「RSG」（中国大陆赛区，106 分，FMVP：${WC_FMVP}）。你助威的「${t?.name ?? s.wcTeam}」未能登顶，感谢参与！安慰奖：物流凭证 +2` }
 }
