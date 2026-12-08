@@ -82,6 +82,11 @@ export const SKINS: SkinDef[] = [
     desc: '「联动传说赠礼」任务嘉奖：深林绿枪身覆枯叶斑纹、苔光幽微（对应官方：联动传说枪械外观 MGSΔ-SR-3M 任务免费获取；本游戏无 SR-3M，等价镜像为全武器通用涂装，配色原创）' },
   { id: 'sk_mgs_naked', name: '裸蛇潜行', icon: '🕵️', rarity: 'red', gun: 'any', main: 0x3a3624, accent: 0x1c1a12, emissive: 0xc8a24a, emissiveIntensity: 0.22, price: 36000,
     desc: '「无名·裸蛇」限定登场窗口期上架：橄榄褐枪身配沙色战术织带纹（对应官方：无名-裸蛇奖池 11/27-12/31，含 MGSΔ-S12K 等；本游戏无干员外观系统与 S12K，等价镜像为全武器通用涂装限时金币上架，配色原创）' },
+  // ---------- 2026-12-03 公告批次（12/4 起陆续开启） ----------
+  { id: 'sk_akm_beijing', name: '北境战纪', icon: '🏆', rarity: 'red', gun: 'akm', main: 0x1a2430, accent: 0x8a94a2, emissive: 0xffd24a, emissiveIntensity: 0.3,
+    desc: '「烽火世界杯·冠军庆典」嘉奖：霜夜蓝钢枪身镶冠军金线，致敬 2026 瑞典烽火世界杯总冠军 RSG（对应官方：庆典奖励 AKM突击步枪-北境战纪，配色原创）' },
+  { id: 'sk_linjie_dose', name: '临界剂量', icon: '🧪', rarity: 'red', gun: 'any', main: 0x14202a, accent: 0x2a4a44, emissive: 0x4affc8, emissiveIntensity: 0.36, price: 5200,
+    desc: '「临界剂量捆绑包」限时上架：深海黑枪身析出荧青药剂光纹、蝶翼紫收边（对应官方：临界剂量-蝶/临界剂量-MCX LT突击步枪+系列名片军牌头像喷漆语音，12/4-2027/1/17 商城 2690 三角券；本游戏无对应枪型与干员外观系统，等价镜像为全武器通用涂装，配色原创）' },
 ]
 
 // ====================== 存档（永久，不随赛季重置） ======================

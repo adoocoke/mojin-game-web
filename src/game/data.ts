@@ -284,6 +284,11 @@ export const ITEMS: Record<string, ItemDef> = {
   v_dfi_ticket: { id: 'v_dfi_ticket', name: '精锐制式装备券', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 4200, icon: '🎟️', stack: 5 },
   // 官方 2026-11-19 公告：甄选加码升级新增「随机武器补给包」（可开出 40 种不同改装风格的枪械；本游戏等价镜像为随机整枪）
   ev_randwpn_pack: { id: 'ev_randwpn_pack', name: '随机武器补给包', kind: 'valuable', rarity: 'purple', w: 2, h: 1, baseValue: 9000, icon: '🧰', stack: 2, openable: 'randwpn' },
+  // ===== 官方 12/3 公告活动道具（烽火世界杯庆典进行中 & 蝶-临界剂量即将上线，12/4 起陆续开启） =====
+  // 「2026烽火世界杯补给包」：冠军庆典掉落，带出到仓库开启（对应官方：烽火世界杯庆典活动奖励含 2026烽火世界杯补给包，11/30 12点-12/12 24点）
+  ev_dfi_cup: { id: 'ev_dfi_cup', name: '2026烽火世界杯补给包', kind: 'valuable', rarity: 'red', w: 2, h: 1, baseValue: 9600, icon: '🏆', stack: 2, openable: 'dficup' },
+  // 「甲胄币」：战术甲胄活动收藏代币，成功撤离后每枚兑换 2 张物流凭证（对应官方：战术甲胄活动完成任务获取代币兑换奖励，12/4-12/31）
+  v_armor_token: { id: 'v_armor_token', name: '甲胄币', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 3000, icon: '🪙', stack: 5 },
   // ===== 官方 2026-11-25 公告（11/26-27 不停机更新）：合金装备Δ食蛇者联动活动道具 =====
   // 「潜龙谍影纸箱」：局内特殊联动容器，带出到仓库开启（对应官方：局内搜索 MGSΔ纸箱容器，有几率获得稀有物资、含限定手办）
   ev_mgs_box: { id: 'ev_mgs_box', name: '潜龙谍影纸箱', kind: 'valuable', rarity: 'purple', w: 2, h: 1, baseValue: 8800, icon: '📦', stack: 2, openable: 'mgsbox' },

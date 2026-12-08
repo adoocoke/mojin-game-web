@@ -2250,6 +2250,61 @@ const ART: Record<string, ReactNode> = {
     <circle cx="27" cy="25" r="2.2" fill="#ffffff" opacity="0.85"/>
     <path d="M32 14l2 4 4 .6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4-.6z" fill="#dff7ff" opacity="0.75"/>
   </>),
+  // ===== 官方 12/3 公告：烽火世界杯·冠军庆典 / 战术甲胄（原创手绘，材质渐变 + 镜面高光 + 软阴影） =====
+  ev_dfi_cup: (<>
+    {sh(17, 56, 3.2, 0.28)}
+    {/* 冠军纪念箱：黑曜箱体配鎏金包边（斜放） */}
+    <g transform="rotate(-7 32 34)">
+      <rect x="14" y="22" width="36" height="27" rx="4.5" fill="url(#iaObsidian)" stroke="#0a0e14" strokeWidth="1.4"/>
+      {/* 箱盖 */}
+      <path d="M14 29a4.5 4.5 0 0 1 4.5-4.5h27a4.5 4.5 0 0 1 4.5 4.5v2.5H14z" fill="url(#iaSteel)" stroke="#0a0e14" strokeWidth="1.1"/>
+      {/* 鎏金上下包边 */}
+      <rect x="14" y="30.8" width="36" height="1.8" fill="url(#iaGoldV)"/>
+      <rect x="14" y="45.5" width="36" height="1.8" fill="url(#iaGoldV)" opacity="0.9"/>
+      {/* 中央奖杯浮雕：杯身+双耳+底座 */}
+      <g stroke="#6e4a0e" strokeWidth="0.7">
+        <path d="M28 33.5h8v3.2a4 4 0 0 1-8 0z" fill="url(#iaGoldR)"/>
+        <path d="M28 34.2h-2.6a2.6 2.6 0 0 0 2.8 3M36 34.2h2.6a2.6 2.6 0 0 1-2.8 3" fill="none"/>
+        <rect x="31" y="40.6" width="2" height="1.8" fill="url(#iaGoldV)"/>
+        <rect x="28.6" y="42.4" width="6.8" height="1.7" rx="0.8" fill="url(#iaGoldV)"/>
+      </g>
+      {/* 桂冠环绕 */}
+      <path d="M23.5 42.5c-1.4-2.8-1.2-5.8.4-8.4m.4 8.2l-2.2-.4m1.4-2.6l-2-1m1.9-2.4l-1.6-1.6" stroke="url(#iaGoldV)" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      <path d="M40.5 42.5c1.4-2.8 1.2-5.8-.4-8.4m-.4 8.2l2.2-.4m-1.4-2.6l2-1m-1.9-2.4l1.6-1.6" stroke="url(#iaGoldV)" strokeWidth="1" fill="none" strokeLinecap="round"/>
+      {/* 包角铆钉 */}
+      <circle cx="17.5" cy="25.8" r="1.1" fill="url(#iaGoldV)"/>
+      <circle cx="46.5" cy="25.8" r="1.1" fill="url(#iaGoldV)"/>
+    </g>
+    {/* 星闪 */}
+    <path d="M50 11l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffffff" opacity="0.9"/>
+    <path d="M13 15l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#ffe9a8" opacity="0.85"/>
+    {/* 高光 */}
+    <path d="M18 25c2-1.7 4.6-2.6 7.4-2.8" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.6"/>
+  </>),
+  v_armor_token: (<>
+    {sh(14, 55, 2.6, 0.25)}
+    {/* 古铜甲片纹圆币（微斜） */}
+    <g transform="rotate(-10 32 32)">
+      <circle cx="32" cy="32" r="15" fill="url(#iaBronze)" stroke="#4a2f10" strokeWidth="1.5"/>
+      <circle cx="32" cy="32" r="12.4" fill="none" stroke="url(#iaGoldV)" strokeWidth="1"/>
+      {/* 鳞甲纹：三排交叠甲片 */}
+      <g fill="none" stroke="#5a3a14" strokeWidth="0.9" opacity="0.85">
+        <path d="M24.5 26.5a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
+        <path d="M22 32a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
+        <path d="M24.5 37.5a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
+      </g>
+      {/* 中央兜鍪浮雕：盔体+盔缨 */}
+      <path d="M32 22.6c3.4 0 5.4 2.4 5.4 5.4v2.2h-10.8V28c0-3 2-5.4 5.4-5.4z" fill="url(#iaGoldR)" stroke="#6e4a0e" strokeWidth="0.8"/>
+      <path d="M32 22.6v-2.4m0 0c1.6-1 3.2-1.2 4.6-.6" stroke="#8a2a1a" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <rect x="26.6" y="30.2" width="10.8" height="1.6" rx="0.8" fill="url(#iaGoldV)" stroke="#6e4a0e" strokeWidth="0.6"/>
+      {/* 齿边 */}
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#f4d98a" strokeWidth="0.7" strokeDasharray="1.4 1.9" opacity="0.8"/>
+    </g>
+    {/* 星闪 */}
+    <path d="M49 14l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#ffffff" opacity="0.9"/>
+    {/* 高光 */}
+    <path d="M23.5 21.5c2.2-2 5-3.1 8-3.2" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.7"/>
+  </>),
 }
 
 interface ItemArtProps {

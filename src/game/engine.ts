@@ -2079,6 +2079,10 @@ export class Game {
       if (evLoot.has('zhenxuan') && c.title === '武器箱' && Math.random() < 0.22) autoPlace(c.grid, makeItem('ev_randwpn_pack', 1))
       // 官方活动「潜龙谍影·纸箱潜行」（11/25 公告，11/27-12/17）：全图容器概率刷出「潜龙谍影纸箱」（对应官方：局内搜索 MGSΔ纸箱容器，有几率获得稀有物资含限定手办）
       if (evLoot.has('mgsbox') && Math.random() < 0.07) autoPlace(c.grid, makeItem('ev_mgs_box', 1))
+      // 官方活动「烽火世界杯·冠军庆典」（12/3 公告，11/30 12点-12/12）：全图容器概率掉落「2026烽火世界杯补给包」（对应官方：庆典活动奖励含 2026烽火世界杯补给包）
+      if (evLoot.has('dficelebrate') && Math.random() < 0.06) autoPlace(c.grid, makeItem('ev_dfi_cup', 1))
+      // 官方活动「战术甲胄」（12/3 公告，12/4-12/31）：全图容器概率掉落收藏代币「甲胄币」，成功撤离后兑换物流凭证（对应官方：完成活动任务获取代币兑换奖励）
+      if (evLoot.has('armor2026') && Math.random() < 0.05) autoPlace(c.grid, makeItem('v_armor_token', 1))
     }
     // 官方活动「空投夺宝」：夺宝空投开出捣蛋代币，概率掉落炫彩花小蝶
     if (c.tag === 'airdrop' && trickActive('airdrop')) {
@@ -2439,6 +2443,36 @@ export class Game {
             uiState.money += gold
             saveMoney(uiState.money)
             msg = `🎖️ 开出「${ITEMS[it.defId].name}」，仓库已满折现 +${gold.toLocaleString()} 金币`
+          }
+        }
+      } else if (def.openable === 'dficup') {
+        // 2026烽火世界杯补给包：物流凭证 / 金币 / 随机物资，小概率附赠「精锐制式装备券」（对应官方：庆典补给包奖励；内容物与概率原创）
+        const roll = Math.random()
+        if (roll < 0.3) {
+          const total = addLogiVouchers(3)
+          msg = `🏆 2026烽火世界杯补给包开出物流凭证 ×3（余额 ${total}，活动中心可兑换奖励）`
+        } else if (roll < 0.42) {
+          if (autoPlace(uiState.stash, makeItem('v_dfi_ticket', 1))) {
+            msg = '🏆 2026烽火世界杯补给包开出「精锐制式装备券」×1！'
+          } else {
+            uiState.money += 4200
+            saveMoney(uiState.money)
+            msg = '🏆 开出「精锐制式装备券」，仓库已满折现 +4,200 金币'
+          }
+        } else if (roll < 0.75) {
+          const gold = 6000 + Math.floor(Math.random() * 8001)
+          uiState.money += gold
+          saveMoney(uiState.money)
+          msg = `🏆 2026烽火世界杯补给包开出 ${gold.toLocaleString()} 金币！`
+        } else {
+          const it = rollLootItem(LOOT_POOL, 1.5)
+          if (autoPlace(uiState.stash, it)) {
+            msg = `🏆 2026烽火世界杯补给包开出「${ITEMS[it.defId].name}」！`
+          } else {
+            const gold = itemValue(defOf(it), it.rarity) * it.count
+            uiState.money += gold
+            saveMoney(uiState.money)
+            msg = `🏆 开出「${ITEMS[it.defId].name}」，仓库已满折现 +${gold.toLocaleString()} 金币`
           }
         }
       } else if (def.openable === 'randwpn') {
@@ -4753,6 +4787,15 @@ export class Game {
         }
         // 官方活动「红运当头」：完成 1 场烽火对局累计任务进度（11/7-11/9）
         reportZmRaid()
+        // 官方活动「战术甲胄」（12/3 公告，12/4-12/31）：带出的每枚甲胄币兑换 2 张物流凭证
+        if (activeOfficialLoot().has('armor2026')) {
+          let az = 0
+          for (const g of [this.backpack, this.safebox]) for (const p of g.placed) if (p.item.defId === 'v_armor_token') az += p.item.count
+          if (az > 0) {
+            const total = addLogiVouchers(az * 2)
+            this.toast(`🛡️ 甲胄币 ×${az} 兑换物流凭证 +${az * 2}（余额 ${total}，活动中心可兑换奖励）`, 'cyan')
+          }
+        }
         // 官方活动「空投夺宝」：炫彩花小蝶每只兑换 3 张物流凭证（稀有变种）
         {
           let dz = 0
