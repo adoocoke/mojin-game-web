@@ -7,7 +7,7 @@ import { makeGrid, autoPlace, removeItem, findPlaced, placeAt, hitTest, defOf } 
 import { uiState, notify, engine } from './store'
 import { sfx } from './audio'
 import { loadStash, addToStash, saveStash, clearStash, sellFromStash, saveMoney, sortStash, sellAllValuables } from './stash'
-import { currentEvent, currentSeasonTheme, claimOfficialSkinRewards, activeOfficialLoot, trackJixingExtract, JIXING_GOAL } from './events'
+import { currentEvent, currentSeasonTheme, claimOfficialSkinRewards, activeOfficialLoot, trackJixingExtract, JIXING_GOAL, trackZenithExtract } from './events'
 import { claimVoucherRaid } from './vouchers'
 import { equippedSkin } from './skins'
 import { skinDef, loadSkins, grantSkin } from './skins'
@@ -4810,6 +4810,16 @@ export class Game {
         if (jx) {
           this.toast(`🌠 极星守望：绩效 ${Math.min(jx.count, JIXING_GOAL)}/${JIXING_GOAL}`, 'cyan')
           if (jx.unlocked) this.toast('🌠 绩效等级达成！解锁 M700 传说外观「静点」（🎨 皮肤页装备）', 'red')
+        }
+        // 官方玩法「纵横巅峰赛」（12/8 官宣，12/11-2027/1/11）：窗口期成功撤离累计巅峰积分，升段发「纵横币」入仓
+        const zn = trackZenithExtract(total, this.kills)
+        if (zn && zn.tierUps.length > 0) {
+          const stash2 = uiState.stash
+          for (const t of zn.tierUps) {
+            if (t.coins > 0) addToStash(stash2, [makeItem('v_zenith_coin', t.coins)])
+            this.toast(`👑 巅峰赛晋升「${t.name}」！巅峰积分 ${zn.points}，奖励纵横币 ×${t.coins} 已入仓库`, 'red')
+          }
+          uiState.stash = stash2
         }
         // 德穆兰档案：撤离类支线
         const r4 = reportDossier(4)

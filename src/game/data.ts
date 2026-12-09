@@ -289,6 +289,9 @@ export const ITEMS: Record<string, ItemDef> = {
   ev_dfi_cup: { id: 'ev_dfi_cup', name: '2026烽火世界杯补给包', kind: 'valuable', rarity: 'red', w: 2, h: 1, baseValue: 9600, icon: '🏆', stack: 2, openable: 'dficup' },
   // 「甲胄币」：战术甲胄活动收藏代币，成功撤离后每枚兑换 2 张物流凭证（对应官方：战术甲胄活动完成任务获取代币兑换奖励，12/4-12/31）
   v_armor_token: { id: 'v_armor_token', name: '甲胄币', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 3000, icon: '🪙', stack: 5 },
+  // ===== 官方 12/8 官宣活动道具（纵横巅峰赛 12/11 开战） =====
+  // 「纵横币」：巅峰赛「纵横王权」段位奖励收藏币（对应官方 12/8 官宣：赛季结束按段位发放纵横币兑换藏品；本游戏等价镜像为升段即奖，可收藏可出售）
+  v_zenith_coin: { id: 'v_zenith_coin', name: '纵横币', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 15000, icon: '🪙', stack: 5 },
   // ===== 官方 2026-11-25 公告（11/26-27 不停机更新）：合金装备Δ食蛇者联动活动道具 =====
   // 「潜龙谍影纸箱」：局内特殊联动容器，带出到仓库开启（对应官方：局内搜索 MGSΔ纸箱容器，有几率获得稀有物资、含限定手办）
   ev_mgs_box: { id: 'ev_mgs_box', name: '潜龙谍影纸箱', kind: 'valuable', rarity: 'purple', w: 2, h: 1, baseValue: 8800, icon: '📦', stack: 2, openable: 'mgsbox' },

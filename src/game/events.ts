@@ -200,8 +200,8 @@ const OFFICIAL_EVENTS: OfficialEvent[] = [
     desc: '全新武器 AN94 突击步枪加入战场（5.45×39mm，前两发爆发迅猛）：武器箱/航空箱/交易行已同步上架；无托改装套件、磐石供弹弹仓、双发后托套件三款新配件同步登场（对应官方：PKM无托套件/M250磐石供弹弹仓/SR-25双发后托套件；本游戏无对应枪型，等价镜像为通用配件；官方五款特殊子弹因本游戏弹药为通用等级制，仅作档期记录）' },
   { id: 'official', icon: '🎯', name: '靶场 2.0', start: '2026-11-05T00:00:00+08:00', end: '2027-01-22T23:59:59+08:00',
     desc: '靶场全新升级：扩展练习空间、可变速移动靶、干员技能试炼、防具效果测试（对应官方：靶场 2.0；本游戏等价镜像：新手教学关试枪场 + 创作者模式 1117 全枪无限金币练手）' },
-  { id: 'official', icon: '👑', name: '巅峰赛：纵横王权', start: '2026-12-11T00:00:00+08:00', end: '2027-01-22T23:59:59+08:00',
-    desc: '巅峰赛「纵横王权」12月11日开战：巅峰对决，胜者为王（对应官方档期；本游戏等价镜像：窗口期大战场胜场计入晋升挑战，奖励同步上架，敬请期待）' },
+  { id: 'official', icon: '👑', name: '巅峰赛：纵横王权', start: '2026-12-11T00:00:00+08:00', end: '2027-01-11T23:59:59+08:00',
+    desc: '巅峰之上，王权加冕！烽火地带限时全新玩法「纵横巅峰赛」12/11 开战（对应官方 12/8 微博/B站同步官宣：2026/12/11-2027/1/11，每日 12:00-次日 2:00 开放匹配；行动等级 60 级准入，战备总价值上限 250 万哈夫币、头盔/护甲/子弹最高 5 级，门票每人 50 万哈夫币按队伍收取；阵亡不掉落带入装备、独立段位匹配池、三人小队不可重复干员；总积分=带出价值+淘汰分且淘汰分随击杀数阶梯递增，赛季结束按段位发放纵横币兑换藏品）。本游戏等价镜像：窗口期烽火地带成功撤离自动累计巅峰积分（带出价值折算+击杀阶梯，数值原创），沿士兵→骑士→主教→堡垒→纵横王权五档晋升，每次升段即奖收藏币「纵横币」直入仓库' },
   { id: 'official', icon: '🧩', name: '图灵砖·微光换新', start: '2026-11-05T00:00:00+08:00', end: '2027-01-22T23:59:59+08:00', lootTag: 'turing2',
     desc: '图灵砖 S12 换新登场：全图容器概率刷出「图灵砖·微光」，带出破译开启重组后的典藏挂饰（对应官方：S12 图灵砖换新、洲年贺礼系列停产、典藏挂饰重组；旧版图灵砖自本赛季起停止产出，存货仍可开启）' },
   { id: 'official', icon: '🎫', name: '微光赛季通行证', start: '2026-11-05T00:00:00+08:00', end: '2026-12-02T23:59:59+08:00',
@@ -364,6 +364,74 @@ export function activeOfficialLoot(now = Date.now()): Set<string> {
 /** 指定名称的官方活动当前是否处于窗口期 */
 export function officialEventActive(name: string, now = Date.now()): boolean {
   return OFFICIAL_EVENTS.some(e => e.name === name && now >= Date.parse(e.start) && now <= Date.parse(e.end))
+}
+
+// —— 官方「纵横巅峰赛」段位镜像（12/8 官宣，12/11-2027/1/11）——
+// 窗口期内烽火地带成功撤离自动累计巅峰积分（带出价值折算 + 击杀阶梯，数值原创），
+// 沿官方五档段位晋升；每次升段奖励收藏币「纵横币」（由引擎在结算时发放入仓）。
+const ZENITH_KEY = 'mojin_zenith_v1'
+export const ZENITH_EVENT_NAME = '巅峰赛：纵横王权'
+
+export interface ZenithTier { name: string; need: number; coins: number }
+/** 五档段位（名称为官方事实；分数线与奖励币数为原创数值） */
+export const ZENITH_TIERS: ZenithTier[] = [
+  { name: '士兵',     need: 0,   coins: 0 },
+  { name: '骑士',     need: 60,  coins: 1 },
+  { name: '主教',     need: 180, coins: 2 },
+  { name: '堡垒',     need: 400, coins: 3 },
+  { name: '纵横王权', need: 800, coins: 5 },
+]
+
+export interface ZenithState { points: number; tier: number }
+
+export function loadZenith(): ZenithState {
+  try {
+    const raw = localStorage.getItem(ZENITH_KEY)
+    if (raw) {
+      const s = JSON.parse(raw) as ZenithState
+      return { points: Math.max(0, Number(s.points) || 0), tier: Math.min(ZENITH_TIERS.length - 1, Math.max(0, Number(s.tier) || 0)) }
+    }
+  } catch { /* 忽略 */ }
+  return { points: 0, tier: 0 }
+}
+
+function saveZenith(s: ZenithState) {
+  try { localStorage.setItem(ZENITH_KEY, JSON.stringify(s)) } catch { /* 忽略 */ }
+}
+
+export function zenithActive(now = Date.now()): boolean {
+  return officialEventActive(ZENITH_EVENT_NAME, now)
+}
+
+/** 击杀阶梯分（原创数值，对应官方「淘汰分随击杀数阶梯递增」设计）：前 3 杀各 4 分、第 4-6 杀各 8 分、第 7 杀起各 16 分 */
+export function zenithKillPoints(kills: number): number {
+  const k = Math.max(0, Math.floor(kills))
+  const t1 = Math.min(k, 3)
+  const t2 = Math.min(Math.max(k - 3, 0), 3)
+  const t3 = Math.max(k - 6, 0)
+  return t1 * 4 + t2 * 8 + t3 * 16
+}
+
+/** 巅峰积分：带出价值每 25,000 金折算 1 分（原创折算）+ 击杀阶梯分 */
+export function zenithRaidPoints(raidValue: number, kills: number): number {
+  return Math.floor(Math.max(0, raidValue) / 25000) + zenithKillPoints(kills)
+}
+
+/**
+ * 撤离成功时调用：窗口期内累计巅峰积分并判定升段。
+ * 返回最新积分与本局新跨越的段位（含应发「纵横币」数）；非窗口期或无升段时 tierUps 为空数组。
+ */
+export function trackZenithExtract(raidValue: number, kills: number, now = Date.now()): { points: number; tierUps: ZenithTier[] } | null {
+  if (!zenithActive(now)) return null
+  const s = loadZenith()
+  s.points += zenithRaidPoints(raidValue, kills)
+  const tierUps: ZenithTier[] = []
+  while (s.tier < ZENITH_TIERS.length - 1 && s.points >= ZENITH_TIERS[s.tier + 1].need) {
+    s.tier += 1
+    tierUps.push(ZENITH_TIERS[s.tier])
+  }
+  saveZenith(s)
+  return { points: s.points, tierUps }
 }
 
 export type OfficialEventStatus = 'active' | 'upcoming' | 'ended'

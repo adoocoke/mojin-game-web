@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
 import { engine, notify, uiState, useUI } from '@/game/store'
-import { officialEventsList, jixingProgress, JIXING_EVENT_NAME, JIXING_GOAL, JIXING_SKIN, type OfficialEventInfo } from '@/game/events'
+import { officialEventsList, jixingProgress, JIXING_EVENT_NAME, JIXING_GOAL, JIXING_SKIN, loadZenith, ZENITH_EVENT_NAME, ZENITH_TIERS, type OfficialEventInfo } from '@/game/events'
 import { loadSkins, skinDef, grantSkin } from '@/game/skins'
 import { claimVoucherLogins, loadVouchers, voucherEventActive, VOUCHER_TASK_CAP } from '@/game/vouchers'
 import { loadFishing, loadHarp, harpStageText, FISH_TASK_KILLS } from '@/game/fishing'
@@ -629,6 +629,16 @@ function EventCard({ ev, now, onMsg }: { ev: OfficialEventInfo; now: number; onM
               {loadSkins().owned.includes(JIXING_SKIN) ? ' · M700「静点」已解锁' : ' · 航天基地撤离累计'}
             </span>
           )}
+          {ev.name === ZENITH_EVENT_NAME && active && (() => {
+            const zs = loadZenith()
+            const cur = ZENITH_TIERS[zs.tier]
+            const next = ZENITH_TIERS[zs.tier + 1]
+            return (
+              <span className="text-[11px] rounded px-2 py-0.5 border border-yellow-500/40 bg-yellow-500/10 text-yellow-200 font-mono">
+                👑 {cur.name} · 巅峰积分 {zs.points}{next ? ` · 距「${next.name}」 ${zs.points}/${next.need}` : ' · 已达巅峰'}
+              </span>
+            )
+          })()}
           {ev.name === '冰湖垂钓' && (() => {
             const fs = loadFishing()
             return (

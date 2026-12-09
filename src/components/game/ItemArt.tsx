@@ -2305,6 +2305,31 @@ const ART: Record<string, ReactNode> = {
     {/* 高光 */}
     <path d="M23.5 21.5c2.2-2 5-3.1 8-3.2" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.7"/>
   </>),
+  v_zenith_coin: (<>
+    {sh(15, 55.5, 2.8, 0.3)}
+    {/* 玄黑曜石圆币（微仰角） */}
+    <g transform="rotate(8 32 32)">
+      <circle cx="32" cy="32" r="16" fill="url(#iaObsidian)" stroke="#0c0f16" strokeWidth="1.5"/>
+      {/* 鎏金齿边 */}
+      <circle cx="32" cy="32" r="14.6" fill="none" stroke="url(#iaGoldV)" strokeWidth="1.1" strokeDasharray="2.2 1.6" opacity="0.95"/>
+      <circle cx="32" cy="32" r="12.6" fill="none" stroke="url(#iaGoldV)" strokeWidth="0.8" opacity="0.85"/>
+      {/* 中央王冠浮雕：三尖冠+冠座 */}
+      <path d="M23.5 36.5l1.6-8.6 4 4.4 2.9-7.2 2.9 7.2 4-4.4 1.6 8.6z" fill="url(#iaGoldR)" stroke="#7a5410" strokeWidth="0.9" strokeLinejoin="round"/>
+      <rect x="23.2" y="36.5" width="17.6" height="2.6" rx="1.2" fill="url(#iaGoldV)" stroke="#7a5410" strokeWidth="0.7"/>
+      {/* 冠尖宝珠 */}
+      <circle cx="25.1" cy="26.6" r="1.3" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
+      <circle cx="32" cy="23.9" r="1.4" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
+      <circle cx="38.9" cy="26.6" r="1.3" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
+      {/* 纵横刻纹：冠下十字经纬线 */}
+      <path d="M22 43h20M32 40.5v6" stroke="url(#iaGoldV)" strokeWidth="0.9" strokeLinecap="round" opacity="0.9"/>
+      <path d="M25 45.5h14" stroke="url(#iaGoldV)" strokeWidth="0.7" strokeLinecap="round" opacity="0.7"/>
+    </g>
+    {/* 星闪 */}
+    <path d="M50 13l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" fill="#ffffff" opacity="0.9"/>
+    <path d="M14 18l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="#ffe9a8" opacity="0.85"/>
+    {/* 高光 */}
+    <path d="M21 21.5c2.4-2.2 5.4-3.4 8.7-3.6" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.65"/>
+  </>),
 }
 
 interface ItemArtProps {
