@@ -1,13 +1,15 @@
 import * as THREE from 'three'
 import { buildWorld, buildDeathCrateMesh, spawnAirDrop, type World, type Container, type MapId, type Door, type Hazard } from './world'
 import { EnemyManager, type Enemy, type EnemyKind } from './enemies'
-import { GUNS, ITEMS, rollLootItem, ENEMY_LOOT_POOL, LOOT_POOL, WEAPON_LOOT_POOL, NEST_LOOT_POOL, AIR_LOOT_POOL, VAULT_LOOT_POOL, VENDOR_LOOT_POOL, AMMO_BOX_POOL, CARD_POOLS, MARKET_GOODS, makeItem, KNIFE, OPERATORS, BOSS_DROPS, BOSS_DROP_RATE, BOSS_COLLECT_REWARD, loadBossDrops, saveBossDrops, DRINK_MATS, JX_CRAFT, type OpMods } from './data'
+import { GUNS, ITEMS, rollLootItem, dfCollectibleIds, ENEMY_LOOT_POOL, LOOT_POOL, WEAPON_LOOT_POOL, NEST_LOOT_POOL, AIR_LOOT_POOL, VAULT_LOOT_POOL, VENDOR_LOOT_POOL, AMMO_BOX_POOL, CARD_POOLS, MARKET_GOODS, makeItem, KNIFE, OPERATORS, BOSS_DROPS, BOSS_DROP_RATE, BOSS_COLLECT_REWARD, loadBossDrops, saveBossDrops, DRINK_MATS, JX_CRAFT, type OpMods } from './data'
 import { RARITY_INFO, RARITY_ORDER, itemValue, itemWeight, type GunDef, type Rarity, type AttSlot, type ItemInstance, type ItemDef, type PlacedItem, type DrinkBuff } from './types'
 import { makeGrid, autoPlace, removeItem, findPlaced, placeAt, hitTest, defOf } from './inventory'
 import { uiState, notify, engine } from './store'
 import { sfx } from './audio'
-import { loadStash, addToStash, saveStash, clearStash, sellFromStash, saveMoney, sortStash, sellAllValuables } from './stash'
-import { currentEvent, currentSeasonTheme, claimOfficialSkinRewards, activeOfficialLoot, trackJixingExtract, JIXING_GOAL, trackZenithExtract } from './events'
+import { loadStash, addToStash, saveStash, clearStash, sellFromStash, saveMoney, sortStash, sellAllValuables, sellManyFromStash } from './stash'
+import { winterActive, addWinterTokens, recordWinterOffer, WINTER_OFFER, WINTER_TRADES, countApple, type AppleId } from './winter'
+import { pinnacleOpen, addPinnaclePoints, claimPinnacleReward } from './pinnacle'
+import { currentEvent, currentSeasonTheme, claimOfficialSkinRewards, activeOfficialLoot, trackJixingExtract, JIXING_GOAL } from './events'
 import { claimVoucherRaid } from './vouchers'
 import { equippedSkin } from './skins'
 import { skinDef, loadSkins, grantSkin } from './skins'
@@ -23,7 +25,7 @@ import { placeOrder, cancelOrder, claimOrder, arriveOrders, orderPrice } from '.
 import { FISH_TASK_KILLS, PAGE_NEED, PURGE_NEED, RAID_CATCH_CAP, RADAR_ZONE, rollFish, loadFishing, saveFishing, loadHarp, saveHarp } from './fishing'
 import { loadBossPlay, consumeDirectorCard, recordBossPlayWin, reportDossier, CARD_PRICE, TAGS_NEED, EXTRACT_UNLOCK_SEC } from './bossplay'
 import { reportWarGame, warEventActive, markWarLogin, reportWarKill, reportD0Game, reportSupportCall, zhoumoDoubleActive } from './warevents'
-import { trickActive, loadTrickster, saveTrickster, rollRavenOutcome, RAVEN_TOKENS, RAVEN_CANDLES, bpRushMul, addLogiVouchers, markGlimmerLogin, markWcLogin, addTrickTokens, COSMETIC_NAMES, reportZmRaid, reportZmPgKill } from './trickster'
+import { trickActive, loadTrickster, saveTrickster, rollRavenOutcome, RAVEN_TOKENS, RAVEN_CANDLES, bpRushMul, addLogiVouchers, markGlimmerLogin, markWcLogin, addTrickTokens, COSMETIC_NAMES, reportZmRaid, reportZmPgKill, grantCosmetic } from './trickster'
 import { VEHICLES, WAR_VEHICLE_LOADOUT, loadVehicles, saveVehicles, vehicleSkinDef, type VehicleDef } from './vehicles'
 import { PARK_CONTAINERS, rollParkLoot, parkJackpot } from './lootpark'
 
@@ -1427,6 +1429,10 @@ export class Game {
         autoPlace(grid, item)
       }
     }
+    // 官方活动「阿萨拉暖冬节」：击败任意阵营特殊兵种有概率搜到暖冬平安果（对应官方）
+    if (winterActive() && (e.boss || e.name.includes('精英') || e.name.includes('队长')) && Math.random() < 0.3) {
+      autoPlace(grid, makeItem(Math.random() < 0.2 ? 'v_apple_b' : 'v_apple_g', 1))
+    }
     this.world.containers.push({
       id: `drop${Date.now()}${Math.random()}`, mesh: m, pos: new THREE.Vector3(dropPos.x, dropPos.y + 0.5, dropPos.z),
       grid, searched: true, title: e.boss ? `${e.name}的战利品` : '战利品', luck: 0, enemyDrop: true,
@@ -2077,18 +2083,26 @@ export class Game {
       }
       // 官方活动「甄选加码·升级」（11/19 公告，11/20-11/26）：武器箱概率产出「随机武器补给包」（对应官方：新增随机武器补给包，可开出 40 种不同改装风格的枪械）
       if (evLoot.has('zhenxuan') && c.title === '武器箱' && Math.random() < 0.22) autoPlace(c.grid, makeItem('ev_randwpn_pack', 1))
-      // 官方活动「潜龙谍影·纸箱潜行」（11/25 公告，11/27-12/17）：全图容器概率刷出「潜龙谍影纸箱」（对应官方：局内搜索 MGSΔ纸箱容器，有几率获得稀有物资含限定手办）
-      if (evLoot.has('mgsbox') && Math.random() < 0.07) autoPlace(c.grid, makeItem('ev_mgs_box', 1))
-      // 官方活动「烽火世界杯·冠军庆典」（12/3 公告，11/30 12点-12/12）：全图容器概率掉落「2026烽火世界杯补给包」（对应官方：庆典活动奖励含 2026烽火世界杯补给包）
-      if (evLoot.has('dficelebrate') && Math.random() < 0.06) autoPlace(c.grid, makeItem('ev_dfi_cup', 1))
-      // 官方活动「战术甲胄」（12/3 公告，12/4-12/31）：全图容器概率掉落收藏代币「甲胄币」，成功撤离后兑换物流凭证（对应官方：完成活动任务获取代币兑换奖励）
-      if (evLoot.has('armor2026') && Math.random() < 0.05) autoPlace(c.grid, makeItem('v_armor_token', 1))
+      // 官方活动「阿萨拉暖冬节」：全图容器概率开出平安果（普通/优品/珍品三档；极品由集市兑换获得）
+      if (evLoot.has('winter')) {
+        const ar = Math.random()
+        if (ar < 0.09) autoPlace(c.grid, makeItem('v_apple_g', 1))
+        else if (ar < 0.125) autoPlace(c.grid, makeItem('v_apple_b', 1))
+        else if (ar < 0.14) autoPlace(c.grid, makeItem('v_apple_p', 1))
+      }
     }
     // 官方活动「空投夺宝」：夺宝空投开出捣蛋代币，概率掉落炫彩花小蝶
     if (c.tag === 'airdrop' && trickActive('airdrop')) {
       addTrickTokens(2)
       this.toast('🎃 夺宝空投：捣蛋代币 +2', 'cyan')
       if (Math.random() < 0.3) autoPlace(c.grid, makeItem('v_butterfly_dazzle', 1)) // 炫彩花小蝶
+    }
+    // 官方活动「阿萨拉暖冬节」：暖冬空投仓开出惊喜物资与平安果，附暖冬代币（对应官方：打开暖冬空投仓可获取惊喜物资和平安果）
+    if (c.tag === 'airdrop' && winterActive()) {
+      autoPlace(c.grid, makeItem(Math.random() < 0.22 ? 'v_apple_b' : 'v_apple_g', 1))
+      if (Math.random() < 0.1) autoPlace(c.grid, makeItem('v_apple_p', 1))
+      addWinterTokens(2)
+      this.toast('🍎 暖冬空投：暖冬代币 +2', 'cyan')
     }
     if (c.title !== '售货机') c.searched = true // 售货机可反复投币
     this.raidSearches++ // 赛季任务统计
@@ -2172,6 +2186,78 @@ export class Game {
       this.toast(`💰 批量出售 ${n} 件变卖物 +${(value * mult).toLocaleString()} 金币`, 'cyan')
       uiState.stash = { ...uiState.stash }
       notify()
+    }
+    engine.sellStashItems = (uids) => {
+      if (!uiState.stash || !uids.length) return
+      const { n, value } = sellManyFromStash(uiState.stash, uids)
+      if (n === 0) { this.toast('选中的物品已不在仓库', 'white'); return }
+      const mult = currentEvent().event?.id === 'goldrush' ? 2 : trickActive('flash') ? 1.25 : 1 // 「金市上涨」双倍 / 官方「限时闪购」+25%
+      uiState.money += value * mult
+      saveMoney(uiState.money)
+      sfx.sell()
+      this.toast(`💰 出售 ${n} 件物品 +${(value * mult).toLocaleString()} 金币${mult > 1 ? `（${mult === 2 ? '金市上涨双倍' : '限时闪购 +25%'}）` : ''}`, 'cyan')
+      uiState.stash = { ...uiState.stash }
+      notify()
+    }
+    // ===== 官方活动「阿萨拉暖冬节」：平安果树许愿（挂果回赠暖冬物资 + 暖冬代币） =====
+    engine.winterOffer = (uid) => {
+      if (!uiState.stash) uiState.stash = loadStash()
+      if (!winterActive()) return '暖冬节不在活动窗口内'
+      const placed = findPlaced(uiState.stash, uid)
+      if (!placed) return null
+      const appleId = placed.item.defId as AppleId
+      const rule = WINTER_OFFER[appleId]
+      if (!rule) return null
+      removeItem(uiState.stash, uid)
+      saveStash(uiState.stash)
+      // 回赠：按平安果品质给出对应稀有度的官方收集品
+      const pool = dfCollectibleIds({ rarities: rule.rarities })
+      const rewardId = pool[Math.floor(Math.random() * pool.length)]
+      const ov = addToStash(uiState.stash, [makeItem(rewardId, 1)])
+      const w = recordWinterOffer(appleId)
+      let msg = `🍎 平安果树下许愿成功：回赠「${ITEMS[rewardId].name}」+ 暖冬代币 ×${rule.tokens}`
+      if (w.soul) {
+        addToStash(uiState.stash, [makeItem('v_soul_sword', 1)])
+        msg += '　🎊 额外惊喜：《影之刃零》联动返场手办「魂·仗剑天涯」！'
+      }
+      if (ov > 0) msg += '（仓库已满，回赠未能放入）'
+      uiState.stash = { ...uiState.stash }
+      sfx.extract()
+      notify()
+      return msg
+    }
+    // ===== 官方活动「阿萨拉暖冬节」：平安果集市（低换高 / 极品 1:1 互换） =====
+    engine.winterTrade = (id) => {
+      if (!uiState.stash) uiState.stash = loadStash()
+      if (!winterActive()) return '暖冬节不在活动窗口内'
+      const t = WINTER_TRADES.find(x => x.id === id)
+      if (!t) return null
+      if (countApple(uiState.stash.placed, t.from) < t.need) return `平安果不足：需要 ${t.need} 个「${ITEMS[t.from].name}」`
+      let left = t.need
+      for (const p of [...uiState.stash.placed]) {
+        if (left <= 0) break
+        if (p.item.defId !== t.from) continue
+        const take = Math.min(p.item.count, left)
+        p.item.count -= take
+        left -= take
+        if (p.item.count <= 0) removeItem(uiState.stash, p.item.uid)
+      }
+      const ov = addToStash(uiState.stash, [makeItem(t.to, 1)])
+      uiState.stash = { ...uiState.stash }
+      sfx.ui()
+      notify()
+      return `🍏 集市兑换成功：${t.need} ×「${ITEMS[t.from].name}」→「${ITEMS[t.to].name}」${ov > 0 ? '（仓库已满，未能放入）' : ''}`
+    }
+    // ===== 官方「巅峰赛：纵横王权」：领取段位奖励 =====
+    engine.claimPinnacle = (id) => {
+      const r = claimPinnacleReward(id)
+      if (!r) return null
+      if (r.gold) { uiState.money += r.gold; saveMoney(uiState.money) }
+      if (r.logi) addLogiVouchers(r.logi)
+      if (r.cosmetic) grantCosmetic(r.cosmetic)
+      sfx.sell()
+      notify()
+      return r.name
     }
     engine.toggleQuestHud = () => {
       uiState.questHudHide = !uiState.questHudHide
@@ -2445,36 +2531,6 @@ export class Game {
             msg = `🎖️ 开出「${ITEMS[it.defId].name}」，仓库已满折现 +${gold.toLocaleString()} 金币`
           }
         }
-      } else if (def.openable === 'dficup') {
-        // 2026烽火世界杯补给包：物流凭证 / 金币 / 随机物资，小概率附赠「精锐制式装备券」（对应官方：庆典补给包奖励；内容物与概率原创）
-        const roll = Math.random()
-        if (roll < 0.3) {
-          const total = addLogiVouchers(3)
-          msg = `🏆 2026烽火世界杯补给包开出物流凭证 ×3（余额 ${total}，活动中心可兑换奖励）`
-        } else if (roll < 0.42) {
-          if (autoPlace(uiState.stash, makeItem('v_dfi_ticket', 1))) {
-            msg = '🏆 2026烽火世界杯补给包开出「精锐制式装备券」×1！'
-          } else {
-            uiState.money += 4200
-            saveMoney(uiState.money)
-            msg = '🏆 开出「精锐制式装备券」，仓库已满折现 +4,200 金币'
-          }
-        } else if (roll < 0.75) {
-          const gold = 6000 + Math.floor(Math.random() * 8001)
-          uiState.money += gold
-          saveMoney(uiState.money)
-          msg = `🏆 2026烽火世界杯补给包开出 ${gold.toLocaleString()} 金币！`
-        } else {
-          const it = rollLootItem(LOOT_POOL, 1.5)
-          if (autoPlace(uiState.stash, it)) {
-            msg = `🏆 2026烽火世界杯补给包开出「${ITEMS[it.defId].name}」！`
-          } else {
-            const gold = itemValue(defOf(it), it.rarity) * it.count
-            uiState.money += gold
-            saveMoney(uiState.money)
-            msg = `🏆 开出「${ITEMS[it.defId].name}」，仓库已满折现 +${gold.toLocaleString()} 金币`
-          }
-        }
       } else if (def.openable === 'randwpn') {
         // 随机武器补给包：随机开出一把整枪（对应官方：甄选加码新增随机武器补给包，可开出 40 种不同改装风格的枪械；本游戏等价镜像为随机整枪）
         const GUNS = Object.values(ITEMS).filter(d => d.kind === 'weapon')
@@ -2486,30 +2542,6 @@ export class Game {
           uiState.money += gold
           saveMoney(uiState.money)
           msg = `🧰 开出「${pick.name}」，仓库已满折现 +${gold.toLocaleString()} 金币`
-        }
-      } else if (def.openable === 'mgsbox') {
-        // 潜龙谍影纸箱：保底紫色物资，30% 概率开出联动限定手办（「裸蛇手办」「夏娃手办」随机其一）（对应官方：MGSΔ纸箱容器有几率获得稀有物资、含限定手办「手办:裸蛇」「手办:夏娃」）
-        const figurine = Math.random() < 0.3
-        if (figurine) {
-          const figId = Math.random() < 0.5 ? 'v_mgs_figurine' : 'v_mgs_figurine_eva'
-          const figDef = ITEMS[figId]
-          if (autoPlace(uiState.stash, makeItem(figId, 1))) {
-            msg = `📦 纸箱里藏着联动限定「${figDef.name}」！`
-          } else {
-            uiState.money += figDef.baseValue
-            saveMoney(uiState.money)
-            msg = `📦 开出「${figDef.name}」，仓库已满折现 +${figDef.baseValue.toLocaleString()} 金币`
-          }
-        } else {
-          const purples = Object.values(ITEMS).filter(d => d.rarity === 'purple' && d.kind === 'valuable' && !d.openable && d.id !== 'v_mgs_figurine' && d.id !== 'v_mgs_figurine_eva')
-          const pick = purples[Math.floor(Math.random() * purples.length)]
-          if (autoPlace(uiState.stash, makeItem(pick.id, 1))) {
-            msg = `📦 潜龙谍影纸箱开出「${pick.name}」！`
-          } else {
-            uiState.money += pick.baseValue
-            saveMoney(uiState.money)
-            msg = `📦 开出「${pick.name}」，仓库已满折现 +${pick.baseValue.toLocaleString()} 金币`
-          }
         }
       } else {
         // 猩红曼德尔砖：破译开启，保底红色物资
@@ -4715,7 +4747,9 @@ export class Game {
     }
     // 第二步：结算与入库（任何失败都不影响回主页）
     try {
-      const grids = extracted ? [this.backpack, this.safebox] : [this.safebox]
+      // 官方「巅峰赛：纵横王权」等价镜像：开放时段内烽火对局零损耗（死亡不丢背包物资）
+      const zeroLoss = !extracted && pinnacleOpen()
+      const grids = extracted || zeroLoss ? [this.backpack, this.safebox] : [this.safebox]
       const items: { name: string; rarity: string; value: number; count: number }[] = []
       let total = 0
       for (const g of grids) {
@@ -4729,10 +4763,15 @@ export class Game {
       items.sort((a, b) => b.value - a.value)
       uiState.resultItems = items
       uiState.resultValue = total
+      // 官方「巅峰赛：纵横王权」：开放时段内对局计入巅峰分（零损耗等价镜像）
+      if (pinnacleOpen() && !this.camp && !uiState.tutorial) {
+        const pts = addPinnaclePoints(extracted, total, this.kills)
+        if (pts > 0) this.toast(extracted ? `👑 纵横巅峰赛：巅峰分 +${pts}` : `👑 纵横巅峰赛：零损耗对局，巅峰分 +${pts}`, 'cyan')
+      }
       // 带出的物资全部入仓库（含穿在身上的护甲）
       const stash = loadStash()
       const carried = grids.flatMap(g => g.placed.map(p => p.item))
-      if (extracted) {
+      if (extracted || zeroLoss) {
         if (this.vest) carried.push(this.vest)
         if (this.helmet) carried.push(this.helmet)
       }
@@ -4787,15 +4826,6 @@ export class Game {
         }
         // 官方活动「红运当头」：完成 1 场烽火对局累计任务进度（11/7-11/9）
         reportZmRaid()
-        // 官方活动「战术甲胄」（12/3 公告，12/4-12/31）：带出的每枚甲胄币兑换 2 张物流凭证
-        if (activeOfficialLoot().has('armor2026')) {
-          let az = 0
-          for (const g of [this.backpack, this.safebox]) for (const p of g.placed) if (p.item.defId === 'v_armor_token') az += p.item.count
-          if (az > 0) {
-            const total = addLogiVouchers(az * 2)
-            this.toast(`🛡️ 甲胄币 ×${az} 兑换物流凭证 +${az * 2}（余额 ${total}，活动中心可兑换奖励）`, 'cyan')
-          }
-        }
         // 官方活动「空投夺宝」：炫彩花小蝶每只兑换 3 张物流凭证（稀有变种）
         {
           let dz = 0
@@ -4810,16 +4840,6 @@ export class Game {
         if (jx) {
           this.toast(`🌠 极星守望：绩效 ${Math.min(jx.count, JIXING_GOAL)}/${JIXING_GOAL}`, 'cyan')
           if (jx.unlocked) this.toast('🌠 绩效等级达成！解锁 M700 传说外观「静点」（🎨 皮肤页装备）', 'red')
-        }
-        // 官方玩法「纵横巅峰赛」（12/8 官宣，12/11-2027/1/11）：窗口期成功撤离累计巅峰积分，升段发「纵横币」入仓
-        const zn = trackZenithExtract(total, this.kills)
-        if (zn && zn.tierUps.length > 0) {
-          const stash2 = uiState.stash
-          for (const t of zn.tierUps) {
-            if (t.coins > 0) addToStash(stash2, [makeItem('v_zenith_coin', t.coins)])
-            this.toast(`👑 巅峰赛晋升「${t.name}」！巅峰积分 ${zn.points}，奖励纵横币 ×${t.coins} 已入仓库`, 'red')
-          }
-          uiState.stash = stash2
         }
         // 德穆兰档案：撤离类支线
         const r4 = reportDossier(4)

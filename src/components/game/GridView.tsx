@@ -27,9 +27,10 @@ interface Props {
   onItemClick: (uid: string, from: GridId) => void
   onEl?: (id: GridId, el: HTMLDivElement | null) => void
   reveal?: Record<string, number>  // 逐格揭示：uid → 揭示时间戳（>now 为扫描中）
+  selected?: ReadonlySet<string>   // 多选模式：被选中的物品 uid（描边 + 勾选角标）
 }
 
-export function GridView({ grid, gridId, cell, title, titleRight, drag, setDrag, onItemClick, onEl, reveal }: Props) {
+export function GridView({ grid, gridId, cell, title, titleRight, drag, setDrag, onItemClick, onEl, reveal, selected }: Props) {
   return (
     <div className="select-none">
       {title && (
@@ -69,6 +70,7 @@ export function GridView({ grid, gridId, cell, title, titleRight, drag, setDrag,
           const def = ITEMS[p.item.defId]
           const r = RARITY_INFO[p.item.rarity]
           const isDragging = drag?.uid === p.item.uid
+          const isSel = selected?.has(p.item.uid) ?? false
           const hidden = reveal ? (reveal[p.item.uid] ?? 0) > Date.now() : false
           // 扫描中：只显示格子与旋转放大镜，不显示物品（可拖到但不能交互）
           if (hidden) {
@@ -97,8 +99,10 @@ export function GridView({ grid, gridId, cell, title, titleRight, drag, setDrag,
               style={{
                 left: p.x * cell + 1, top: p.y * cell + 1,
                 width: def.w * cell - 2, height: def.h * cell - 2,
-                borderColor: r.color, backgroundColor: r.bg,
-                boxShadow: `inset 0 0 12px ${r.bg}, 0 0 6px ${r.bg}`,
+                borderColor: isSel ? '#fbbf24' : r.color, backgroundColor: r.bg,
+                boxShadow: isSel
+                  ? `inset 0 0 12px ${r.bg}, 0 0 10px #fbbf24aa, inset 0 0 0 2px #fbbf24`
+                  : `inset 0 0 12px ${r.bg}, 0 0 6px ${r.bg}`,
                 opacity: isDragging ? 0.25 : 1,
               }}
               onPointerDown={(e) => {
@@ -119,6 +123,11 @@ export function GridView({ grid, gridId, cell, title, titleRight, drag, setDrag,
               <div className="absolute top-0 left-0.5 text-[9px] font-bold" style={{ color: r.color }}>
                 {r.label}
               </div>
+              {isSel && (
+                <div className="absolute top-0 right-0 w-4 h-4 rounded-bl-md bg-amber-400 text-black text-[10px] font-black flex items-center justify-center">
+                  ✓
+                </div>
+              )}
             </div>
           )
         })}

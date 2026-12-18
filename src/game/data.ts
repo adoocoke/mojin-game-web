@@ -284,21 +284,6 @@ export const ITEMS: Record<string, ItemDef> = {
   v_dfi_ticket: { id: 'v_dfi_ticket', name: '精锐制式装备券', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 4200, icon: '🎟️', stack: 5 },
   // 官方 2026-11-19 公告：甄选加码升级新增「随机武器补给包」（可开出 40 种不同改装风格的枪械；本游戏等价镜像为随机整枪）
   ev_randwpn_pack: { id: 'ev_randwpn_pack', name: '随机武器补给包', kind: 'valuable', rarity: 'purple', w: 2, h: 1, baseValue: 9000, icon: '🧰', stack: 2, openable: 'randwpn' },
-  // ===== 官方 12/3 公告活动道具（烽火世界杯庆典进行中 & 蝶-临界剂量即将上线，12/4 起陆续开启） =====
-  // 「2026烽火世界杯补给包」：冠军庆典掉落，带出到仓库开启（对应官方：烽火世界杯庆典活动奖励含 2026烽火世界杯补给包，11/30 12点-12/12 24点）
-  ev_dfi_cup: { id: 'ev_dfi_cup', name: '2026烽火世界杯补给包', kind: 'valuable', rarity: 'red', w: 2, h: 1, baseValue: 9600, icon: '🏆', stack: 2, openable: 'dficup' },
-  // 「甲胄币」：战术甲胄活动收藏代币，成功撤离后每枚兑换 2 张物流凭证（对应官方：战术甲胄活动完成任务获取代币兑换奖励，12/4-12/31）
-  v_armor_token: { id: 'v_armor_token', name: '甲胄币', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 3000, icon: '🪙', stack: 5 },
-  // ===== 官方 12/8 官宣活动道具（纵横巅峰赛 12/11 开战） =====
-  // 「纵横币」：巅峰赛「纵横王权」段位奖励收藏币（对应官方 12/8 官宣：赛季结束按段位发放纵横币兑换藏品；本游戏等价镜像为升段即奖，可收藏可出售）
-  v_zenith_coin: { id: 'v_zenith_coin', name: '纵横币', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 15000, icon: '🪙', stack: 5 },
-  // ===== 官方 2026-11-25 公告（11/26-27 不停机更新）：合金装备Δ食蛇者联动活动道具 =====
-  // 「潜龙谍影纸箱」：局内特殊联动容器，带出到仓库开启（对应官方：局内搜索 MGSΔ纸箱容器，有几率获得稀有物资、含限定手办）
-  ev_mgs_box: { id: 'ev_mgs_box', name: '潜龙谍影纸箱', kind: 'valuable', rarity: 'purple', w: 2, h: 1, baseValue: 8800, icon: '📦', stack: 2, openable: 'mgsbox' },
-  // 「裸蛇手办」：联动限定手办收藏品（对应官方：纸箱容器稀有产出·限定手办「手办:裸蛇」）
-  v_mgs_figurine: { id: 'v_mgs_figurine', name: '裸蛇手办', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 16800, icon: '🕵️', stack: 3 },
-  // 「夏娃手办」：联动限定手办收藏品·第二款（对应官方：纸箱容器稀有产出·限定手办「手办:夏娃」，与裸蛇手办随机开出其一）
-  v_mgs_figurine_eva: { id: 'v_mgs_figurine_eva', name: '夏娃手办', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 16800, icon: '🎎', stack: 3 },
   // ===== 官方活动道具：极星守望（德小兰/灰鲭鲨碎片，集齐各 3 块在仓库合成大红藏品「灰鲭鲨·德小兰」——对应官方首款可组装收集品） =====
   ev_jx_doll:  { id: 'ev_jx_doll',  name: '德小兰碎片',   kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 2600,  icon: '🧸', stack: 3 },
   ev_jx_shark: { id: 'ev_jx_shark', name: '灰鲭鲨碎片',   kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 2600,  icon: '🦈', stack: 3 },
@@ -315,6 +300,13 @@ export const ITEMS: Record<string, ItemDef> = {
   // 影之刃零联动限定收集品（官方：烽火地带鸟窝概率掉落联动限定收藏品）
   v_yzbl_lion: { id: 'v_yzbl_lion', name: '烈焰狮头', kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 2000, icon: '🦁', stack: 3 },
   v_yzbl_coin: { id: 'v_yzbl_coin', name: '破空刃币', kind: 'valuable', rarity: 'cyan',   w: 1, h: 1, baseValue: 3400, icon: '🗡️', stack: 3 },
+  // —— 官方活动「阿萨拉暖冬节」活动道具（2026-12-18 开启；原创手绘图标见 ItemArt.tsx，禁止 emoji 兜底） ——
+  v_apple_g:     { id: 'v_apple_g',     name: '暖冬平安果',       kind: 'valuable', rarity: 'green',  w: 1, h: 1, baseValue: 200,  icon: '🍏', stack: 10 },
+  v_apple_b:     { id: 'v_apple_b',     name: '暖冬优品平安果',   kind: 'valuable', rarity: 'blue',   w: 1, h: 1, baseValue: 500,  icon: '🍎', stack: 10 },
+  v_apple_p:     { id: 'v_apple_p',     name: '暖冬珍品平安果',   kind: 'valuable', rarity: 'purple', w: 1, h: 1, baseValue: 1200, icon: '🍎', stack: 10 },
+  v_apple_asara: { id: 'v_apple_asara', name: '阿萨拉极品平安果', kind: 'valuable', rarity: 'cyan',   w: 1, h: 1, baseValue: 3000, icon: '🍎', stack: 10 },
+  v_apple_smile: { id: 'v_apple_smile', name: '极品笑脸平安果',   kind: 'valuable', rarity: 'cyan',   w: 1, h: 1, baseValue: 3000, icon: '😊', stack: 10 },
+  v_soul_sword:  { id: 'v_soul_sword',  name: '魂·仗剑天涯',     kind: 'valuable', rarity: 'red',    w: 1, h: 2, baseValue: 8800, icon: '🗡️' },
   // 巴克什阵营对抗顶级信物（对应官方：阿萨拉三级挂坠 / 哈夫克三级工卡，完成阵营专属行动获得）
   v_charm_asara: { id: 'v_charm_asara', name: '阿萨拉三级挂坠', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 9800, icon: '📿' },
   v_charm_havk:  { id: 'v_charm_havk',  name: '哈夫克三级工卡', kind: 'valuable', rarity: 'red', w: 1, h: 1, baseValue: 9800, icon: '🪪' },

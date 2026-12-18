@@ -1,13 +1,15 @@
 import { useEffect, useReducer, useState } from 'react'
 import { engine, notify, uiState, useUI } from '@/game/store'
-import { officialEventsList, jixingProgress, JIXING_EVENT_NAME, JIXING_GOAL, JIXING_SKIN, loadZenith, ZENITH_EVENT_NAME, ZENITH_TIERS, type OfficialEventInfo } from '@/game/events'
+import { officialEventsList, jixingProgress, JIXING_EVENT_NAME, JIXING_GOAL, JIXING_SKIN, type OfficialEventInfo } from '@/game/events'
 import { loadSkins, skinDef, grantSkin } from '@/game/skins'
 import { claimVoucherLogins, loadVouchers, voucherEventActive, VOUCHER_TASK_CAP } from '@/game/vouchers'
 import { loadFishing, loadHarp, harpStageText, FISH_TASK_KILLS } from '@/game/fishing'
 import { loadBossPlay, regenQuota, dossierDoneCount, DOSSIER_TASKS, CARD_MAX, QUOTA_MAX } from '@/game/bossplay'
 import { WAR_REWARDS, claimWarReward, loadWarEvents, JD_TASKS, JD_BOX_NEED, jdStageUnlocked, claimJdTask, ZW_TASKS, ZW_BOX_NEED, zwStageUnlocked, claimZwTask, D0_REWARDS, claimD0, ZM_WAR_REWARDS, claimZmWar, markZmWarLogin, type WarEventId } from '@/game/warevents'
-import { TRICK_SHOP, PLAY_SHOP, LOGI_SHOP, redeemTrick, redeemPlay, redeemLogi, loadTrickster, grantCosmetic, addPlayTokens, addTrickTokens, addLogiVouchers, GLIMMER_REWARDS, markGlimmerLogin, claimGlimmer, INVITE_REWARDS, markInviteLogin, claimInvite, ZM_REWARDS, claimZm, WC_REWARDS, WORLDCUP_TEAMS, markWcLogin, claimWc, predictWcTeam, settleWcChampion, WC_CHAMPION, WC_FMVP, type TrickShopItem } from '@/game/trickster'
+import { TRICK_SHOP, PLAY_SHOP, LOGI_SHOP, redeemTrick, redeemPlay, redeemLogi, loadTrickster, grantCosmetic, addPlayTokens, addTrickTokens, addLogiVouchers, GLIMMER_REWARDS, markGlimmerLogin, claimGlimmer, INVITE_REWARDS, markInviteLogin, claimInvite, ZM_REWARDS, claimZm, WC_REWARDS, WORLDCUP_TEAMS, markWcLogin, claimWc, predictWcTeam, type TrickShopItem } from '@/game/trickster'
 import { loadHotpot, HOTPOT_BUNDLE_NEED, HOTPOT_DAILY_CAP } from '@/game/hotpot'
+import { WINTER_SHOP, WINTER_TRADES, APPLE_IDS, loadWinter, redeemWinter, countApple, appleName } from '@/game/winter'
+import { loadPinnacle, pinnacleOpen, pinnacleRank, nextPinnacleRank, PINNACLE_REWARDS, PINNACLE_RANKS } from '@/game/pinnacle'
 import { loadBp, gainBpXp } from '@/game/battlepass'
 import { makeItem } from '@/game/data'
 import { grantVehicleSkin } from '@/game/vehicles'
@@ -57,6 +59,7 @@ function applyShopResult(r: { kind: string; payload: string | number; name: stri
   if (r.kind === 'gold') { uiState.money += Number(r.payload); saveMoney(uiState.money) }
   else if (r.kind === 'skin') grantSkin(loadSkins(), String(r.payload))
   else if (r.kind === 'cosmetic') grantCosmetic(String(r.payload))
+  else if (r.kind === 'logi') addLogiVouchers(Number(r.payload))
   else if (r.kind === 'item') {
     const stash = loadStash()
     addToStash(stash, [makeItem(String(r.payload), 1)])
@@ -120,7 +123,126 @@ function TokenShop({ shop, balance, balanceLabel, onMsg }: {
 function onRedeem(id: string) {
   if (id.startsWith('ts_')) return redeemTrick(id)
   if (id.startsWith('ps_')) return redeemPlay(id)
+  if (id.startsWith('wd_')) return redeemWinter(id)
   return redeemLogi(id)
+}
+
+/** 阿萨拉暖冬节：平安果树许愿 + 平安果集市 + 暖冬商店（官方 12/17 公告，12/18 开启） */
+function WinterBlock({ onMsg }: { onMsg: (m: string) => void }) {
+  const w = loadWinter()
+  const stash = uiState.stash ?? loadStash() // 大厅未打开过仓库时直接从存档读取
+  const apples = stash
+    ? APPLE_IDS.map(id => ({
+        id,
+        count: countApple(stash.placed, id),
+        uid: stash.placed.find(p => p.item.defId === id)?.item.uid ?? null,
+      })).filter(a => a.count > 0 && a.uid)
+    : []
+  return (
+    <div className="mt-2 space-y-2">
+      {/* 平安果树许愿 */}
+      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-2">
+        <div className="text-[10px] font-bold text-emerald-300 mb-1">🎄 平安果树 · 累计挂果 {w.offers} 次</div>
+        {apples.length === 0 ? (
+          <div className="text-[10px] text-zinc-500">仓库里还没有平安果——对局容器、特殊兵种与暖冬空投都有机会获得</div>
+        ) : (
+          <div className="space-y-1">
+            {apples.map(a => (
+              <div key={a.id} className="flex items-center gap-2 text-[11px]">
+                <span className="flex-1 min-w-0 text-zinc-200 truncate">{appleName(a.id)} ×{a.count}</span>
+                <span className="text-[9px] text-zinc-500 shrink-0">回赠对应品质暖冬物资 + 代币</span>
+                <button
+                  onClick={e => { e.stopPropagation(); const m = engine.winterOffer(a.uid!); onMsg(m ?? '挂果失败') }}
+                  className="shrink-0 rounded px-2 py-0.5 border border-emerald-500/60 bg-emerald-500/15 text-emerald-200 font-bold text-[10px] hover:bg-emerald-500/30"
+                >
+                  🎄 挂到树下
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {/* 平安果集市 */}
+      <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 px-2.5 py-2">
+        <div className="text-[10px] font-bold text-amber-300 mb-1">🍏 平安果集市</div>
+        <div className="space-y-1">
+          {WINTER_TRADES.map(t => {
+            const have = stash ? countApple(stash.placed, t.from) : 0
+            const can = have >= t.need
+            return (
+              <div key={t.id} className="flex items-center gap-2 text-[11px]">
+                <span className="flex-1 min-w-0 text-zinc-200 truncate">{t.need} ×「{appleName(t.from)}」→「{appleName(t.to)}」</span>
+                <span className="text-[9px] text-zinc-500 shrink-0">持有 {have}/{t.need}</span>
+                <button
+                  disabled={!can}
+                  onClick={e => { e.stopPropagation(); const m = engine.winterTrade(t.id); onMsg(m ?? '兑换失败') }}
+                  className={`shrink-0 rounded px-2 py-0.5 border font-bold text-[10px] ${can
+                    ? 'border-amber-500/60 bg-amber-500/15 text-amber-200 hover:bg-amber-500/30'
+                    : 'border-zinc-700 bg-zinc-800/60 text-zinc-500'}`}
+                >
+                  兑换
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      {/* 暖冬商店 */}
+      <TokenShop shop={WINTER_SHOP} balance={w.tokens} balanceLabel="❄️ 暖冬代币" onMsg={onMsg} />
+    </div>
+  )
+}
+
+/** 巅峰赛：纵横王权——段位进度与达成奖励（官方 12/10 公告，每日 12:00-次日 02:00 开放） */
+function PinnacleBlock({ onMsg }: { onMsg: (m: string) => void }) {
+  const p = loadPinnacle()
+  const rank = pinnacleRank(p.points)
+  const next = nextPinnacleRank(p.points)
+  const open = pinnacleOpen()
+  return (
+    <div className="mt-2 space-y-1.5 rounded-lg border border-amber-500/25 bg-amber-500/5 px-2.5 py-2">
+      <div className="flex items-center gap-2 text-[11px] flex-wrap">
+        <span className="text-base">{rank.icon}</span>
+        <span className="font-black text-amber-200">{rank.name}</span>
+        <span className="text-zinc-400 font-mono">巅峰分 {p.points}</span>
+        <span className={`text-[10px] ${open ? 'text-emerald-300' : 'text-zinc-500'}`}>
+          {open ? '● 开放中 · 对局零损耗' : '每日 12:00-次日 02:00 开放（北京时间）'}
+        </span>
+      </div>
+      {next && (
+        <>
+          <div className="h-1.5 rounded bg-zinc-800 overflow-hidden">
+            <div className="h-full bg-amber-400 transition-all" style={{ width: `${Math.min(100, Math.round(((p.points - rank.need) / (next.need - rank.need)) * 100))}%` }} />
+          </div>
+          <div className="text-[9px] text-zinc-500">距 {next.icon} {next.name} 还需 {next.need - p.points} 分 · 巅峰对局 {p.raids} 场 · 成功撤离 {p.extracts} 场</div>
+        </>
+      )}
+      <div className="space-y-1 pt-0.5">
+        {PINNACLE_REWARDS.map(r => {
+          const rk = PINNACLE_RANKS.find(x => x.id === r.rankId)!
+          const claimed = p.claimed.includes(r.id)
+          const can = !claimed && p.points >= rk.need
+          return (
+            <div key={r.id} className="flex items-center gap-2 text-[11px]">
+              <span>{r.icon}</span>
+              <span className="flex-1 min-w-0 text-zinc-200 truncate">{rk.name} · {r.name}</span>
+              <button
+                disabled={!can}
+                onClick={e => { e.stopPropagation(); const m = engine.claimPinnacle(r.id); onMsg(m ? `✅ 已领取：${m}` : '❌ 未达成或已领取') }}
+                className={`shrink-0 rounded px-2 py-0.5 border font-mono text-[10px] ${claimed
+                  ? 'border-emerald-600/40 bg-emerald-500/10 text-emerald-300'
+                  : can
+                    ? 'border-amber-500/60 bg-amber-500/15 text-amber-200 font-bold hover:bg-amber-500/30'
+                    : 'border-zinc-700 bg-zinc-800/60 text-zinc-500'}`}
+              >
+                {claimed ? '已领取' : `${rk.need} 分`}
+              </button>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
 }
 
 /** 群星行动：绝地反击——阶段任务线 */
@@ -300,37 +422,6 @@ function WorldcupBlock({ onMsg }: { onMsg: (m: string) => void }) {
           </div>
         )}
       </div>
-    </div>
-  )
-}
-
-/** 烽火世界杯·新王加冕：冠军竞猜结算（11/30-12/13，官方 11/30 官宣 RSG 夺冠） */
-function ChampionBlock({ onMsg }: { onMsg: (m: string) => void }) {
-  const ts = loadTrickster()
-  const picked = ts.wcTeam ? WORLDCUP_TEAMS.find(t => t.id === ts.wcTeam) : null
-  const champion = WORLDCUP_TEAMS.find(t => t.id === WC_CHAMPION)
-  return (
-    <div className="mt-2 rounded-lg border border-yellow-500/25 bg-yellow-500/5 px-2.5 py-2 space-y-1">
-      <div className="text-[10px] font-bold text-yellow-300">👑 总冠军：{champion?.name}（{champion?.region}赛区 · 106 分）· FMVP：{WC_FMVP}｜亚军 FL / 季军 IBG</div>
-      {!picked && <div className="text-[10px] text-zinc-400 pl-1">你在竞猜窗口内未锁定助威战队，无结算奖励。</div>}
-      {picked && ts.wcSettled && (
-        <div className="text-[10px] text-emerald-300 pl-1">✅ 竞猜奖励已结算{picked.id === WC_CHAMPION ? '——你命中了冠军！喷漆「新王加冕」与物流凭证 +8 已入账' : '——安慰奖物流凭证 +2 已入账'}</div>
-      )}
-      {picked && !ts.wcSettled && (
-        <div className="flex items-center gap-2 pl-1">
-          <span className="flex-1 text-[10px] text-zinc-300">🎯 你锁定的助威：{picked.name}（{picked.region}赛区）→ {picked.id === WC_CHAMPION ? '猜中可得物流凭证 ×8 + 喷漆「新王加冕」' : '未中可得安慰奖物流凭证 ×2'}</span>
-          <button
-            onClick={e => {
-              e.stopPropagation()
-              const res = settleWcChampion()
-              if (!res) return
-              notify()
-              onMsg(res.msg)
-            }}
-            className="shrink-0 rounded px-1.5 py-0.5 border border-yellow-500/60 bg-yellow-500/15 text-yellow-200 font-bold animate-pulse text-[10px]"
-          >结算</button>
-        </div>
-      )}
     </div>
   )
 }
@@ -578,7 +669,8 @@ function EventCard({ ev, now, onMsg }: { ev: OfficialEventInfo; now: number; onM
         )}
         {ev.name === '阿萨拉邀约' && active && <InviteBlock onMsg={onMsg} />}
         {ev.name === '烽火世界杯·竞猜助威' && active && <WorldcupBlock onMsg={onMsg} />}
-        {ev.name === '烽火世界杯·新王加冕' && active && <ChampionBlock onMsg={onMsg} />}
+        {ev.name === '阿萨拉暖冬节' && active && <WinterBlock onMsg={onMsg} />}
+        {ev.name === '巅峰赛：纵横王权' && active && <PinnacleBlock onMsg={onMsg} />}
         {ev.name === '红运当头' && active && <ZmBlock prefixes={['zm_hy']} onMsg={onMsg} />}
         {ev.name === '洲末有米' && active && <ZmBlock prefixes={['zm_ym']} onMsg={onMsg} />}
         {ev.name === '洲末品枪' && active && <ZmBlock prefixes={['zm_pg']} onMsg={onMsg} />}
@@ -629,16 +721,6 @@ function EventCard({ ev, now, onMsg }: { ev: OfficialEventInfo; now: number; onM
               {loadSkins().owned.includes(JIXING_SKIN) ? ' · M700「静点」已解锁' : ' · 航天基地撤离累计'}
             </span>
           )}
-          {ev.name === ZENITH_EVENT_NAME && active && (() => {
-            const zs = loadZenith()
-            const cur = ZENITH_TIERS[zs.tier]
-            const next = ZENITH_TIERS[zs.tier + 1]
-            return (
-              <span className="text-[11px] rounded px-2 py-0.5 border border-yellow-500/40 bg-yellow-500/10 text-yellow-200 font-mono">
-                👑 {cur.name} · 巅峰积分 {zs.points}{next ? ` · 距「${next.name}」 ${zs.points}/${next.need}` : ' · 已达巅峰'}
-              </span>
-            )
-          })()}
           {ev.name === '冰湖垂钓' && (() => {
             const fs = loadFishing()
             return (

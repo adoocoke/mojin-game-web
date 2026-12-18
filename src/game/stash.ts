@@ -91,6 +91,17 @@ export function sellFromStash(grid: Grid, uid: string): number | null {
   return itemValue(defOf(p.item)) * p.item.count
 }
 
+/** 多选批量出售：从仓库卖掉指定 uid 列表（整组），返回出售件数与总金币 */
+export function sellManyFromStash(grid: Grid, uids: string[]): { n: number; value: number } {
+  let n = 0, value = 0
+  for (const uid of uids) {
+    const p = removeItem(grid, uid)
+    if (p) { n++; value += itemValue(defOf(p.item)) * p.item.count }
+  }
+  if (n) saveStash(grid)
+  return { n, value }
+}
+
 /** 一键整理：按品级→价值从高到低重新紧凑摆放，返回新格子（放不下则原样返回） */
 export function sortStash(grid: Grid): Grid {
   const g = makeGrid(grid.cols, grid.rows)

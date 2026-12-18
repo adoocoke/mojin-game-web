@@ -20,6 +20,7 @@ export function WarehousePanel() {
   const ui = useUI()
   const [drag, setDrag] = useState<DragState | null>(null)
   const [sel, setSel] = useState<string | null>(null) // 选中的物品（待出售）
+  const [multi, setMulti] = useState<Set<string> | null>(null) // 多选出售模式：选中的物品 uid 集合（null = 关闭）
   const [openMsg, setOpenMsg] = useState('') // 活动道具开启结果
   const [confirming, setConfirming] = useState(false)
   const [filter, setFilter] = useState('all')
@@ -67,6 +68,18 @@ export function WarehousePanel() {
   const selPlaced = sel ? stash.placed.find(p => p.item.uid === sel) ?? null : null
   const selDef = selPlaced ? ITEMS[selPlaced.item.defId] : null
   const selValue = selPlaced && selDef ? itemValue(selDef) * selPlaced.item.count : 0
+
+  // 多选出售：过滤掉已不在仓库的 uid，并统计合计估值
+  const multiValid = multi ? new Set([...multi].filter(uid => stash.placed.some(p => p.item.uid === uid))) : null
+  const multiCount = multiValid?.size ?? 0
+  const multiValue = multiValid
+    ? stash.placed.filter(p => multiValid.has(p.item.uid)).reduce((s, p) => s + itemValue(ITEMS[p.item.defId]) * p.item.count, 0)
+    : 0
+  const sellSelected = () => {
+    if (!multiValid || multiValid.size === 0) return
+    engine.sellStashItems([...multiValid])
+    setMulti(null)
+  }
 
   // 筛选：只影响显示，拖拽坐标仍基于原仓库格子
   const f = FILTERS.find(x => x.id === filter) ?? FILTERS[0]
@@ -129,6 +142,14 @@ export function WarehousePanel() {
           >
             🧹 一键整理
           </button>
+          <button
+            onClick={() => { setSel(null); setMulti(m => (m ? null : new Set())) }}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-bold border transition-colors ${multi
+              ? 'bg-amber-400 text-black border-amber-300'
+              : 'bg-amber-900/50 border-amber-700/60 text-amber-300 hover:bg-amber-800/50'}`}
+          >
+            {multi ? '✕ 退出多选' : '☑️ 多选出售'}
+          </button>
           {valuableCount > 0 && (
             <button
               onClick={clickSellAll}
@@ -147,7 +168,17 @@ export function WarehousePanel() {
           cell={CELL}
           drag={drag}
           setDrag={setDrag}
-          onItemClick={(uid) => setSel(s => (s === uid ? null : uid))}
+          onItemClick={(uid) => {
+            if (multi) {
+              setMulti(m => {
+                const next = new Set(m ?? [])
+                if (next.has(uid)) next.delete(uid)
+                else next.add(uid)
+                return next
+              })
+            } else setSel(s => (s === uid ? null : uid))
+          }}
+          selected={multiValid ?? undefined}
           onEl={(_id, el) => { gridEl.current = el }}
         />
         {filter !== 'all' && view.placed.length === 0 && (
@@ -209,7 +240,7 @@ export function WarehousePanel() {
           </div>
         </div>
 
-        <div className="mt-2 text-[11px] text-zinc-500">点击物品可出售换金币 · 拖拽可整理位置</div>
+        <div className="mt-2 text-[11px] text-zinc-500">点击物品可出售换金币 · 拖拽可整理位置 · ☑️ 多选可批量出售</div>
 
         {openMsg && (
           <div className="mt-2 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200 flex items-center justify-between">
@@ -218,8 +249,8 @@ export function WarehousePanel() {
           </div>
         )}
 
-        {/* 出售栏 */}
-        {selPlaced && selDef && (
+        {/* 出售栏（多选模式下隐藏单选出价） */}
+        {selPlaced && selDef && !multi && (
           <div className="mt-2 flex items-center gap-3 rounded-lg border border-yellow-600/40 bg-zinc-900/90 p-2.5">
             <ItemArt defId={selDef.id} width={42} height={42} emojiSize={24} />
             <div className="flex-1 min-w-0">
@@ -251,6 +282,32 @@ export function WarehousePanel() {
             <button
               className="px-2.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm"
               onClick={() => setSel(null)}
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        {/* 多选批量出售栏 */}
+        {multi && (
+          <div className="mt-2 flex items-center gap-3 rounded-lg border border-amber-400/50 bg-zinc-900/90 p-2.5">
+            <span className="text-amber-300 text-lg leading-none">☑️</span>
+            <div className="flex-1 min-w-0">
+              <div className="font-bold text-amber-200 text-sm">已选 {multiCount} 件物品</div>
+              <div className="text-[10px] text-zinc-500">点击仓库中的物品勾选/取消 · 合计估值 {multiValue.toLocaleString()} 金币</div>
+            </div>
+            <button
+              disabled={multiCount === 0}
+              onClick={sellSelected}
+              className={`px-4 py-2 rounded-lg font-black text-sm transition-colors ${multiCount > 0
+                ? 'bg-yellow-500 hover:bg-yellow-400 text-black'
+                : 'bg-zinc-800 text-zinc-600 cursor-not-allowed'}`}
+            >
+              💰 卖出所选 +{multiValue.toLocaleString()}
+            </button>
+            <button
+              className="px-2.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm"
+              onClick={() => setMulti(null)}
             >
               ✕
             </button>

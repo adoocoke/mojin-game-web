@@ -217,6 +217,10 @@ export interface EngineAPI {
   sellStashItem: (uid: string) => void
   sortStash: () => void
   sellAllValuables: () => void
+  sellStashItems: (uids: string[]) => void          // 多选批量出售
+  winterOffer: (uid: string) => string | null       // 暖冬节：挂平安果到平安果树
+  winterTrade: (id: string) => string | null        // 暖冬节：平安果集市兑换
+  claimPinnacle: (id: string) => string | null      // 巅峰赛：领取段位奖励
   claimBossReward: () => void
   toggleQuestHud: () => void
   // 触屏
@@ -297,7 +301,7 @@ export const engine: EngineAPI = {
   start: () => {}, vsExit: () => {}, pickupFromLoot: () => {}, moveItem: () => false, takeAllLoot: () => {},
   equipWeapon: () => {}, useItem: () => {}, dropItem: () => {}, closeLoot: () => {},
   toggleInventory: () => {}, restart: () => {},
-  toMenu: () => {}, closeResult: () => {}, openStash: () => {}, closeStash: () => {}, stashMove: () => {}, stashClear: () => {}, sellStashItem: () => {}, sortStash: () => {}, sellAllValuables: () => {}, claimBossReward: () => {}, toggleQuestHud: () => {},
+  toMenu: () => {}, closeResult: () => {}, openStash: () => {}, closeStash: () => {}, stashMove: () => {}, stashClear: () => {}, sellStashItem: () => {}, sortStash: () => {}, sellAllValuables: () => {}, sellStashItems: () => {}, winterOffer: () => null, winterTrade: () => null, claimPinnacle: () => null, claimBossReward: () => {}, toggleQuestHud: () => {},
   mobileMove: () => {}, mobileLook: () => {}, mobileFire: () => {},
   mobileAdsToggle: () => {}, mobileReload: () => {}, mobileInteract: () => {}, mobileSwapWeapon: () => {}, playHarp: () => {}, startBossPlay: () => {}, openHotpot: () => {}, closeHotpot: () => {}, ravenSubmit: () => null, closeRaven: () => {}, toggleWarSniper: () => {}, toggleWarBlade: () => {},
   selectMap: (id) => {

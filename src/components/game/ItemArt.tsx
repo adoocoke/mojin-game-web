@@ -1447,6 +1447,142 @@ const ART: Record<string, ReactNode> = {
     {/* 高光 */}
     <path d="M12 26h22" stroke="#ffffff" strokeWidth="1.3" strokeLinecap="round" opacity="0.35"/>
   </>),
+  // ===== 阿萨拉暖冬节·平安果系列（原创造型：晶质平安果 + 雪冠 + 冬青叶） =====
+  v_apple_g: (<>
+    {sh(14, 55, 3, 0.22)}
+    {/* 果身：青瓷绿玉 */}
+    <circle cx="32" cy="34" r="15" fill="url(#iaGemG)" stroke="#2a5a34" strokeWidth="1.2"/>
+    {/* 雪冠 */}
+    <path d="M20 24.5q4-4 8-2.5 3-2.5 6-1 3-1.5 6 1 4-1.5 4 2.5-2 3-6 2-3 2-6 .5-3 1.5-6 0-4 1-6-2.5z" fill="#eef4f6" stroke="#b8c8d0" strokeWidth="0.8"/>
+    {/* 果柄与冬青叶 */}
+    <path d="M32 19.5q-0.5-3.5 1.5-5.5" stroke="#5e3a16" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+    <path d="M33.5 15.5q5-3 8.5 0.5-4 2.5-8.5-0.5z" fill="#3a7a44" stroke="#265430" strokeWidth="0.8"/>
+    {/* 霜点 */}
+    <circle cx="24" cy="32" r="1" fill="#ffffff" opacity="0.7"/><circle cx="40" cy="38" r="0.9" fill="#ffffff" opacity="0.6"/>
+    {/* 高光 */}
+    <path d="M23 27.5q3.5-4 8.5-4.5" stroke="#eafff0" strokeWidth="1.8" strokeLinecap="round" fill="none" opacity="0.85"/>
+  </>),
+  v_apple_b: (<>
+    {sh(14, 55, 3, 0.24)}
+    {/* 冰晶光晕 */}
+    <circle cx="32" cy="34" r="19" fill="#6ab8ff" opacity="0.12"/>
+    {/* 果身：冰湖蓝晶 */}
+    <circle cx="32" cy="34" r="15" fill="url(#iaGemB)" stroke="#26507a" strokeWidth="1.2"/>
+    {/* 冰棱挂边 */}
+    <path d="M19 31l-1.6 4.5 3-1.2zM45 31l1.6 4.5-3-1.2zM26 48l-1 3.6 2.6-1z" fill="#cfe8ff" stroke="#8ab8e0" strokeWidth="0.5"/>
+    {/* 雪冠 */}
+    <path d="M20 24.5q4-4 8-2.5 3-2.5 6-1 3-1.5 6 1 4-1.5 4 2.5-2 3-6 2-3 2-6 .5-3 1.5-6 0-4 1-6-2.5z" fill="#f4f9fc" stroke="#b8c8d0" strokeWidth="0.8"/>
+    {/* 果柄与霜叶 */}
+    <path d="M32 19.5q-0.5-3.5 1.5-5.5" stroke="#5e3a16" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+    <path d="M33.5 15.5q5-3 8.5 0.5-4 2.5-8.5-0.5z" fill="#7ab8d8" stroke="#4a7a9a" strokeWidth="0.8"/>
+    {/* 雪花纹 */}
+    <path d="M32 30v8M28.5 32l7 4M35.5 32l-7 4" stroke="#eaf6ff" strokeWidth="1.1" strokeLinecap="round" opacity="0.9"/>
+    {/* 高光 */}
+    <path d="M23 27.5q3.5-4 8.5-4.5" stroke="#eaf6ff" strokeWidth="1.8" strokeLinecap="round" fill="none" opacity="0.9"/>
+  </>),
+  v_apple_p: (<>
+    {sh(14, 55, 3, 0.26)}
+    <defs>
+      <radialGradient id="iaGemP" cx="0.35" cy="0.3" r="0.85">
+        <stop offset="0" stopColor="#e0b0ff"/><stop offset="0.55" stopColor="#9a4ad0"/><stop offset="1" stopColor="#4a1a6a"/>
+      </radialGradient>
+    </defs>
+    {/* 紫金光晕 */}
+    <circle cx="32" cy="34" r="20" fill="#b06ae0" opacity="0.16"/>
+    {/* 果身：紫晶玉髓 */}
+    <circle cx="32" cy="34" r="15" fill="url(#iaGemP)" stroke="#4a1a6a" strokeWidth="1.3"/>
+    {/* 金缕缠枝 */}
+    <path d="M19 38q6-8 13-9t13 5" stroke="url(#iaGoldV)" strokeWidth="1.4" fill="none" opacity="0.9"/>
+    {/* 雪冠镶金 */}
+    <path d="M20 24.5q4-4 8-2.5 3-2.5 6-1 3-1.5 6 1 4-1.5 4 2.5-2 3-6 2-3 2-6 .5-3 1.5-6 0-4 1-6-2.5z" fill="#f6f2ea" stroke="#d8b24a" strokeWidth="0.9"/>
+    {/* 果柄与金边叶 */}
+    <path d="M32 19.5q-0.5-3.5 1.5-5.5" stroke="#5e3a16" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+    <path d="M33.5 15.5q5-3 8.5 0.5-4 2.5-8.5-0.5z" fill="#3a7a44" stroke="#d8b24a" strokeWidth="0.8"/>
+    {/* 星芒 */}
+    <path d="M41 28l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#fff3c2"/>
+    {/* 高光 */}
+    <path d="M23 27.5q3.5-4 8.5-4.5" stroke="#f2dfff" strokeWidth="1.8" strokeLinecap="round" fill="none" opacity="0.9"/>
+  </>),
+  v_apple_asara: (<>
+    {sh(15, 55, 3, 0.28)}
+    {/* 阿萨拉金辉 */}
+    <circle cx="32" cy="34" r="21" fill="#ffd27a" opacity="0.18"/>
+    {/* 果身：赤金 */}
+    <circle cx="32" cy="34" r="15" fill="url(#iaGoldR)" stroke="#8a5a10" strokeWidth="1.4"/>
+    {/* 阿萨拉绿缎带 */}
+    <path d="M18.5 30q13.5-6 27 0" stroke="#2a8a5a" strokeWidth="3" fill="none" opacity="0.92"/>
+    <path d="M18.5 30q13.5-6 27 0" stroke="#eafff0" strokeWidth="0.8" fill="none" opacity="0.7"/>
+    {/* 缎带结 */}
+    <circle cx="32" cy="27.2" r="2.2" fill="#2a8a5a" stroke="#e8d8a0" strokeWidth="0.8"/>
+    {/* 雪冠 */}
+    <path d="M21 23.5q4-3.6 8-2.3 3-2.3 6-0.9 3-1.4 5.6 1 3.6-1.4 3.4 2.2-2 2.7-5.6 1.8-2.8 1.8-5.6.5-2.8 1.3-5.6 0-3.8.9-6.2-2.3z" fill="#f6f2ea" stroke="#b8c8d0" strokeWidth="0.8"/>
+    {/* 果柄与双叶 */}
+    <path d="M32 18.8q-0.5-3.2 1.4-5" stroke="#5e3a16" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+    <path d="M33.4 15q4.6-2.8 8 0.4-3.8 2.4-8-0.4z" fill="#3a7a44" stroke="#265430" strokeWidth="0.8"/>
+    <path d="M30.8 15.2q-4.4-3-8-0.2 3.6 2.6 8 0.2z" fill="#2f6a3a" stroke="#265430" strokeWidth="0.8"/>
+    {/* 宝石脐 */}
+    <circle cx="32" cy="42" r="2.4" fill="url(#iaGemR)" stroke="#8a5a10" strokeWidth="0.8"/>
+    {/* 星闪 */}
+    <path d="M43 25l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#fff6cf"/>
+    {/* 高光 */}
+    <path d="M23.5 27q3.5-3.8 8.5-4.3" stroke="#fff3c2" strokeWidth="1.9" strokeLinecap="round" fill="none" opacity="0.9"/>
+  </>),
+  v_apple_smile: (<>
+    {sh(15, 55, 3, 0.28)}
+    {/* 暖橙光晕 */}
+    <circle cx="32" cy="34" r="21" fill="#ff9a5a" opacity="0.16"/>
+    {/* 果身：蜜橙金 */}
+    <defs>
+      <radialGradient id="iaGemO" cx="0.35" cy="0.3" r="0.85">
+        <stop offset="0" stopColor="#ffe0a0"/><stop offset="0.55" stopColor="#f0a030"/><stop offset="1" stopColor="#8a4a10"/>
+      </radialGradient>
+    </defs>
+    <circle cx="32" cy="34" r="15" fill="url(#iaGemO)" stroke="#8a4a10" strokeWidth="1.4"/>
+    {/* 笑脸刻纹 */}
+    <circle cx="26.5" cy="32" r="1.9" fill="#4a2408"/>
+    <circle cx="37.5" cy="32" r="1.9" fill="#4a2408"/>
+    <circle cx="27.1" cy="31.3" r="0.6" fill="#fff6cf"/><circle cx="38.1" cy="31.3" r="0.6" fill="#fff6cf"/>
+    <path d="M25.5 38q6.5 5 13 0" stroke="#4a2408" strokeWidth="1.9" fill="none" strokeLinecap="round"/>
+    {/* 腮红 */}
+    <ellipse cx="23.5" cy="36.5" rx="2.2" ry="1.3" fill="#e86a4a" opacity="0.55"/>
+    <ellipse cx="40.5" cy="36.5" rx="2.2" ry="1.3" fill="#e86a4a" opacity="0.55"/>
+    {/* 雪冠 */}
+    <path d="M21 23.5q4-3.6 8-2.3 3-2.3 6-0.9 3-1.4 5.6 1 3.6-1.4 3.4 2.2-2 2.7-5.6 1.8-2.8 1.8-5.6.5-2.8 1.3-5.6 0-3.8.9-6.2-2.3z" fill="#f6f2ea" stroke="#b8c8d0" strokeWidth="0.8"/>
+    {/* 果柄与叶 */}
+    <path d="M32 18.8q-0.5-3.2 1.4-5" stroke="#5e3a16" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+    <path d="M33.4 15q4.6-2.8 8 0.4-3.8 2.4-8-0.4z" fill="#3a7a44" stroke="#265430" strokeWidth="0.8"/>
+    {/* 星闪 */}
+    <path d="M43 25l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#fff6cf"/>
+    {/* 高光 */}
+    <path d="M23.5 27q3.5-3.8 8.5-4.3" stroke="#fff3c2" strokeWidth="1.9" strokeLinecap="round" fill="none" opacity="0.9"/>
+  </>),
+  v_soul_sword: (<>
+    {sh(16, 56, 3.2, 0.3)}
+    {/* 展台底座 */}
+    <ellipse cx="32" cy="54" rx="15" ry="3.6" fill="url(#iaObsidian)" stroke="#0a0d12" strokeWidth="1.2"/>
+    <ellipse cx="32" cy="52.6" rx="12" ry="2.6" fill="#161a22" stroke="#3a2a1a" strokeWidth="0.7"/>
+    {/* 剑客剪影：斗笠 */}
+    <path d="M22 21.5q10-6.5 20 0l-2.4 2.2q-7.6-4-15.2 0z" fill="url(#iaObsidian)" stroke="#8a96b8" strokeWidth="0.9"/>
+    {/* 剑客剪影：袍身 */}
+    <path d="M27.5 24q4.5-2 9 0l3 16q-1.6 3-3.4 9.6l-2.2-6.8-1.9 5.6-1.9-5.6-2.2 6.8q-1.8-6.6-3.4-9.6z" fill="#1d2432" stroke="#8a96b8" strokeWidth="1"/>
+    {/* 腰带赤绦 */}
+    <path d="M26 35.5q6 2 12 0" stroke="#b02838" strokeWidth="2" fill="none"/>
+    <path d="M32 36.5l1.4 6M32 36.5l-1.6 5.6" stroke="#b02838" strokeWidth="1.1" strokeLinecap="round"/>
+    {/* 仗剑：斜背长剑 */}
+    <path d="M20 47L41 18" stroke="url(#iaSilver)" strokeWidth="2.6" strokeLinecap="round"/>
+    <path d="M20 47L41 18" stroke="#eaf2fa" strokeWidth="0.8" strokeLinecap="round" opacity="0.85"/>
+    {/* 剑锷与剑首 */}
+    <path d="M23.4 42.6l3.4 2.6" stroke="url(#iaGoldV)" strokeWidth="2.6" strokeLinecap="round"/>
+    <circle cx="41.8" cy="17" r="1.7" fill="url(#iaGoldV)" stroke="#7d5410" strokeWidth="0.7"/>
+    {/* 剑穗 */}
+    <path d="M40.5 19.5q3 2 2.6 5" stroke="#b02838" strokeWidth="1.1" fill="none" strokeLinecap="round"/>
+    {/* 天涯赤霞 */}
+    <path d="M14 50q6-2.4 10 0M40 50.5q5-2 9 0" stroke="#d84a3a" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.7"/>
+    {/* 寒星 */}
+    <path d="M47 12l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#bfd4ff"/>
+    {/* 高光 */}
+    <path d="M25 26.5q3-2 7-2.2" stroke="#dfe8f4" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.8"/>
+  </>),
   // ===== 影之刃零联动限定收集品（原创造型，写实藏品风） =====
   v_yzbl_lion: (<>
     {sh(15, 56, 3, 0.24)}
@@ -1874,100 +2010,6 @@ const ART: Record<string, ReactNode> = {
     {/* 高光 */}
     <path d="M21.5 24.6c1.8-1.2 4-1.9 6.2-2" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7"/>
   </>),
-  // ===== 官方 2026-11-25 公告 · 合金装备Δ食蛇者联动道具（原创手绘，材质渐变 + 镜面高光 + 软阴影） =====
-  ev_mgs_box: (<>
-    {sh(17, 56, 3.2, 0.28)}
-    {/* 牛皮纸箱：箱身微斜，顶盖半开 */}
-    <g transform="rotate(-5 32 36)">
-      {/* 箱体正面 */}
-      <path d="M14 26h36v24a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="url(#iaWood)" stroke="#3d2712" strokeWidth="1.4"/>
-      {/* 顶盖翻开的箱舌 */}
-      <path d="M14 26l6-7h24l6 7z" fill="#a87c4e" stroke="#3d2712" strokeWidth="1.2"/>
-      <path d="M20 19h24l3 4H17z" fill="#c09468" opacity="0.85"/>
-      {/* 横向封箱胶带 */}
-      <rect x="14" y="35" width="36" height="5" fill="url(#iaPaper)" opacity="0.55"/>
-      <rect x="14" y="35" width="36" height="1.2" fill="#8a713a" opacity="0.5"/>
-      {/* 纵向军绿胶带 */}
-      <rect x="28" y="26" width="8" height="27" fill="#5a6b3c" stroke="#3a4726" strokeWidth="0.8" opacity="0.95"/>
-      {/* 胶带上的警示贴纸：感叹号徽记 */}
-      <circle cx="32" cy="38.5" r="4.6" fill="url(#iaGoldR)" stroke="#6e4a0e" strokeWidth="1"/>
-      <rect x="31.1" y="35.6" width="1.8" height="3.6" rx="0.9" fill="#4a2f06"/>
-      <circle cx="32" cy="41" r="1" fill="#4a2f06"/>
-      {/* 印刷唛头：双向箭头与回收纹 */}
-      <path d="M18 44h6m-2-2l2 2-2 2m6-4h-0.01" stroke="#4a3018" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7"/>
-      <path d="M41 44l3 0 0 3m3-3l-3 0 0 3" stroke="#4a3018" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M50 13l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffffff" opacity="0.9"/>
-    {/* 高光 */}
-    <path d="M17 27.5c2.2-1.8 5-2.8 8-3" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.6"/>
-  </>),
-  v_mgs_figurine: (<>
-    {sh(15, 56, 3, 0.3)}
-    {/* 展示底座：双层圆台 */}
-    <ellipse cx="32" cy="51" rx="13" ry="4" fill="url(#iaObsidian)" stroke="#0a0c0f" strokeWidth="1.2"/>
-    <ellipse cx="32" cy="48.5" rx="13" ry="4" fill="url(#iaSteel)" stroke="#1c2126" strokeWidth="1"/>
-    {/* Q 版兵人手办：站姿 */}
-    <g>
-      {/* 腿 */}
-      <path d="M28 36v9m8-9v9" stroke="#2c3324" strokeWidth="4.6" strokeLinecap="round"/>
-      {/* 战术背心躯干 */}
-      <path d="M25 24c0-3 3-5 7-5s7 2 7 5v9c0 2-2 4-7 4s-7-2-7-4z" fill="#4a5537" stroke="#232a18" strokeWidth="1.2"/>
-      {/* 背心织带 */}
-      <path d="M25.5 27h13m-13 4h13" stroke="#2c331f" strokeWidth="1.3" opacity="0.8"/>
-      {/* 手臂 */}
-      <path d="M25 25.5l-3.5 6m14-6l3 6" stroke="#3d4a2c" strokeWidth="3.4" strokeLinecap="round"/>
-      {/* 头部 */}
-      <circle cx="32" cy="14.5" r="7" fill="#d8b08a" stroke="#6e4a26" strokeWidth="1.1"/>
-      {/* 头巾：束带 + 飘结 */}
-      <path d="M25 12.5c2-2.2 12-2.2 14 0l-.4 2.6c-4.4-1.6-8.8-1.6-13.2 0z" fill="#6b3a22" stroke="#3d1f10" strokeWidth="0.9"/>
-      <path d="M38.6 13.4l4.4-1.8-1.2 3.4 2.6 1.2-4.4 1z" fill="#6b3a22" stroke="#3d1f10" strokeWidth="0.8"/>
-      {/* 眉眼 */}
-      <path d="M28.6 15.6h2.6m4.8 0h2.6" stroke="#2a1a0c" strokeWidth="1.1" strokeLinecap="round"/>
-      <circle cx="30" cy="17.4" r="0.85" fill="#241608"/>
-      <circle cx="37" cy="17.4" r="0.85" fill="#241409"/>
-      {/* 面部高光 */}
-      <path d="M27.5 11.5c1.4-1.8 3.4-2.7 5.6-2.8" stroke="#ffe8cc" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M47 10l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffffff" opacity="0.9"/>
-  </>),
-  v_mgs_figurine_eva: (<>
-    {sh(15, 56, 3, 0.3)}
-    {/* 展示底座：双层圆台（与裸蛇手办同系列藏品规格） */}
-    <ellipse cx="32" cy="51" rx="13" ry="4" fill="url(#iaObsidian)" stroke="#0a0c0f" strokeWidth="1.2"/>
-    <ellipse cx="32" cy="48.5" rx="13" ry="4" fill="url(#iaSteel)" stroke="#1c2126" strokeWidth="1"/>
-    {/* Q 版女兵手办：站姿 */}
-    <g>
-      {/* 腿 */}
-      <path d="M28 36v9m8-9v9" stroke="#262b38" strokeWidth="4.6" strokeLinecap="round"/>
-      {/* 深色连体潜行服躯干 */}
-      <path d="M25 24c0-3 3-5 7-5s7 2 7 5v9c0 2-2 4-7 4s-7-2-7-4z" fill="#39404f" stroke="#1a1e28" strokeWidth="1.2"/>
-      {/* 前襟拉链与浅色领口内衬 */}
-      <path d="M32 20.5v14" stroke="#161a22" strokeWidth="1.1"/>
-      <path d="M28.5 21.5l3.5 2.6 3.5-2.6" fill="none" stroke="#cfd6e0" strokeWidth="1.3" strokeLinecap="round"/>
-      {/* 手臂 */}
-      <path d="M25 25.5l-3.5 6m14-6l3 6" stroke="#2f3543" strokeWidth="3.4" strokeLinecap="round"/>
-      {/* 肩后长发 */}
-      <path d="M24.5 13c-1.6 6-1 12 .8 15.4l3-.6c-1.4-3.4-1.8-8-1-12.8z" fill="#3a2a20"/>
-      <path d="M39.5 13c1.6 6 1 12-.8 15.4l-3-.6c1.4-3.4 1.8-8 1-12.8z" fill="#3a2a20"/>
-      {/* 头部 */}
-      <circle cx="32" cy="14.5" r="7" fill="#e2b795" stroke="#7a5230" strokeWidth="1.1"/>
-      {/* 额发与垂脸侧发 */}
-      <path d="M25 13.2c1.8-3 5-4.4 7-4.4s5.2 1.4 7 4.4c-2.2-1.2-4.6-1.7-7-1.4-2.4-.3-4.8.2-7 1.4z" fill="#4a352a" stroke="#2c1e14" strokeWidth="0.8"/>
-      <path d="M25.2 13.5c-.8 2.6-.6 5 .4 7l2-.5c-.8-2-.9-4.2-.4-6.2z" fill="#4a352a"/>
-      <path d="M38.8 13.5c.8 2.6.6 5-.4 7l-2-.5c.8-2 .9-4.2.4-6.2z" fill="#4a352a"/>
-      {/* 眉眼与微笑 */}
-      <path d="M28.4 15.4h2.6m5.2 0h2.6" stroke="#33200f" strokeWidth="1" strokeLinecap="round"/>
-      <circle cx="29.8" cy="17.2" r="0.85" fill="#241608"/>
-      <circle cx="36.6" cy="17.2" r="0.85" fill="#241608"/>
-      <path d="M30.6 19.6c.9.8 1.9.8 2.8 0" stroke="#8a4a34" strokeWidth="0.9" strokeLinecap="round" fill="none"/>
-      {/* 面部高光 */}
-      <path d="M27.5 11.5c1.4-1.8 3.4-2.7 5.6-2.8" stroke="#ffe8cc" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.7"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M47 10l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffffff" opacity="0.9"/>
-  </>),
   // ===== 摸金乐园 · 官方大红图鉴（原创手绘，材质渐变 + 镜面高光 + 软阴影） =====
   v_lp_african: (<>
     {sh(15, 56, 3.1, 0.3)}
@@ -2249,86 +2291,6 @@ const ART: Record<string, ReactNode> = {
     <path d="M25 24c2-5 5-8.5 9-11" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.75"/>
     <circle cx="27" cy="25" r="2.2" fill="#ffffff" opacity="0.85"/>
     <path d="M32 14l2 4 4 .6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4-.6z" fill="#dff7ff" opacity="0.75"/>
-  </>),
-  // ===== 官方 12/3 公告：烽火世界杯·冠军庆典 / 战术甲胄（原创手绘，材质渐变 + 镜面高光 + 软阴影） =====
-  ev_dfi_cup: (<>
-    {sh(17, 56, 3.2, 0.28)}
-    {/* 冠军纪念箱：黑曜箱体配鎏金包边（斜放） */}
-    <g transform="rotate(-7 32 34)">
-      <rect x="14" y="22" width="36" height="27" rx="4.5" fill="url(#iaObsidian)" stroke="#0a0e14" strokeWidth="1.4"/>
-      {/* 箱盖 */}
-      <path d="M14 29a4.5 4.5 0 0 1 4.5-4.5h27a4.5 4.5 0 0 1 4.5 4.5v2.5H14z" fill="url(#iaSteel)" stroke="#0a0e14" strokeWidth="1.1"/>
-      {/* 鎏金上下包边 */}
-      <rect x="14" y="30.8" width="36" height="1.8" fill="url(#iaGoldV)"/>
-      <rect x="14" y="45.5" width="36" height="1.8" fill="url(#iaGoldV)" opacity="0.9"/>
-      {/* 中央奖杯浮雕：杯身+双耳+底座 */}
-      <g stroke="#6e4a0e" strokeWidth="0.7">
-        <path d="M28 33.5h8v3.2a4 4 0 0 1-8 0z" fill="url(#iaGoldR)"/>
-        <path d="M28 34.2h-2.6a2.6 2.6 0 0 0 2.8 3M36 34.2h2.6a2.6 2.6 0 0 1-2.8 3" fill="none"/>
-        <rect x="31" y="40.6" width="2" height="1.8" fill="url(#iaGoldV)"/>
-        <rect x="28.6" y="42.4" width="6.8" height="1.7" rx="0.8" fill="url(#iaGoldV)"/>
-      </g>
-      {/* 桂冠环绕 */}
-      <path d="M23.5 42.5c-1.4-2.8-1.2-5.8.4-8.4m.4 8.2l-2.2-.4m1.4-2.6l-2-1m1.9-2.4l-1.6-1.6" stroke="url(#iaGoldV)" strokeWidth="1" fill="none" strokeLinecap="round"/>
-      <path d="M40.5 42.5c1.4-2.8 1.2-5.8-.4-8.4m-.4 8.2l2.2-.4m-1.4-2.6l2-1m-1.9-2.4l1.6-1.6" stroke="url(#iaGoldV)" strokeWidth="1" fill="none" strokeLinecap="round"/>
-      {/* 包角铆钉 */}
-      <circle cx="17.5" cy="25.8" r="1.1" fill="url(#iaGoldV)"/>
-      <circle cx="46.5" cy="25.8" r="1.1" fill="url(#iaGoldV)"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M50 11l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffffff" opacity="0.9"/>
-    <path d="M13 15l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#ffe9a8" opacity="0.85"/>
-    {/* 高光 */}
-    <path d="M18 25c2-1.7 4.6-2.6 7.4-2.8" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.6"/>
-  </>),
-  v_armor_token: (<>
-    {sh(14, 55, 2.6, 0.25)}
-    {/* 古铜甲片纹圆币（微斜） */}
-    <g transform="rotate(-10 32 32)">
-      <circle cx="32" cy="32" r="15" fill="url(#iaBronze)" stroke="#4a2f10" strokeWidth="1.5"/>
-      <circle cx="32" cy="32" r="12.4" fill="none" stroke="url(#iaGoldV)" strokeWidth="1"/>
-      {/* 鳞甲纹：三排交叠甲片 */}
-      <g fill="none" stroke="#5a3a14" strokeWidth="0.9" opacity="0.85">
-        <path d="M24.5 26.5a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
-        <path d="M22 32a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
-        <path d="M24.5 37.5a4.2 4.2 0 0 0 5 0m2.6 0a4.2 4.2 0 0 0 5 0"/>
-      </g>
-      {/* 中央兜鍪浮雕：盔体+盔缨 */}
-      <path d="M32 22.6c3.4 0 5.4 2.4 5.4 5.4v2.2h-10.8V28c0-3 2-5.4 5.4-5.4z" fill="url(#iaGoldR)" stroke="#6e4a0e" strokeWidth="0.8"/>
-      <path d="M32 22.6v-2.4m0 0c1.6-1 3.2-1.2 4.6-.6" stroke="#8a2a1a" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
-      <rect x="26.6" y="30.2" width="10.8" height="1.6" rx="0.8" fill="url(#iaGoldV)" stroke="#6e4a0e" strokeWidth="0.6"/>
-      {/* 齿边 */}
-      <circle cx="32" cy="32" r="14" fill="none" stroke="#f4d98a" strokeWidth="0.7" strokeDasharray="1.4 1.9" opacity="0.8"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M49 14l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#ffffff" opacity="0.9"/>
-    {/* 高光 */}
-    <path d="M23.5 21.5c2.2-2 5-3.1 8-3.2" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.7"/>
-  </>),
-  v_zenith_coin: (<>
-    {sh(15, 55.5, 2.8, 0.3)}
-    {/* 玄黑曜石圆币（微仰角） */}
-    <g transform="rotate(8 32 32)">
-      <circle cx="32" cy="32" r="16" fill="url(#iaObsidian)" stroke="#0c0f16" strokeWidth="1.5"/>
-      {/* 鎏金齿边 */}
-      <circle cx="32" cy="32" r="14.6" fill="none" stroke="url(#iaGoldV)" strokeWidth="1.1" strokeDasharray="2.2 1.6" opacity="0.95"/>
-      <circle cx="32" cy="32" r="12.6" fill="none" stroke="url(#iaGoldV)" strokeWidth="0.8" opacity="0.85"/>
-      {/* 中央王冠浮雕：三尖冠+冠座 */}
-      <path d="M23.5 36.5l1.6-8.6 4 4.4 2.9-7.2 2.9 7.2 4-4.4 1.6 8.6z" fill="url(#iaGoldR)" stroke="#7a5410" strokeWidth="0.9" strokeLinejoin="round"/>
-      <rect x="23.2" y="36.5" width="17.6" height="2.6" rx="1.2" fill="url(#iaGoldV)" stroke="#7a5410" strokeWidth="0.7"/>
-      {/* 冠尖宝珠 */}
-      <circle cx="25.1" cy="26.6" r="1.3" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
-      <circle cx="32" cy="23.9" r="1.4" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
-      <circle cx="38.9" cy="26.6" r="1.3" fill="url(#iaGemR)" stroke="#5c0d18" strokeWidth="0.5"/>
-      {/* 纵横刻纹：冠下十字经纬线 */}
-      <path d="M22 43h20M32 40.5v6" stroke="url(#iaGoldV)" strokeWidth="0.9" strokeLinecap="round" opacity="0.9"/>
-      <path d="M25 45.5h14" stroke="url(#iaGoldV)" strokeWidth="0.7" strokeLinecap="round" opacity="0.7"/>
-    </g>
-    {/* 星闪 */}
-    <path d="M50 13l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" fill="#ffffff" opacity="0.9"/>
-    <path d="M14 18l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="#ffe9a8" opacity="0.85"/>
-    {/* 高光 */}
-    <path d="M21 21.5c2.4-2.2 5.4-3.4 8.7-3.6" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.65"/>
   </>),
 }
 
