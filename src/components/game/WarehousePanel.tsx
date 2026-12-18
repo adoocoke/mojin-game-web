@@ -80,6 +80,19 @@ export function WarehousePanel() {
     engine.sellStashItems([...multiValid])
     setMulti(null)
   }
+  // 一键多选：按类别整批选中
+  const quickSelect = (mode: 'valuable' | 'junk' | 'filter') => {
+    const uids = stash.placed
+      .filter(p => {
+        const def = ITEMS[p.item.defId]
+        if (!def) return false
+        if (mode === 'valuable') return def.kind === 'valuable'
+        if (mode === 'junk') return def.kind === 'valuable' && (p.item.rarity === 'white' || p.item.rarity === 'green')
+        return f.kinds.length === 0 || f.kinds.includes(def.kind) // filter：当前筛选页全部
+      })
+      .map(p => p.item.uid)
+    setMulti(new Set(uids))
+  }
 
   // 筛选：只影响显示，拖拽坐标仍基于原仓库格子
   const f = FILTERS.find(x => x.id === filter) ?? FILTERS[0]
@@ -310,6 +323,37 @@ export function WarehousePanel() {
               onClick={() => setMulti(null)}
             >
               ✕
+            </button>
+          </div>
+        )}
+        {multi && (
+          <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
+            <span className="text-[10px] text-zinc-500">一键选中：</span>
+            <button
+              onClick={() => quickSelect('valuable')}
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-yellow-900/50 border border-yellow-700/60 text-yellow-300 hover:bg-yellow-800/50 transition-colors"
+            >
+              ⚡ 全部变卖物({valuableCount})
+            </button>
+            <button
+              onClick={() => quickSelect('junk')}
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-zinc-800/80 border border-zinc-600/60 text-zinc-300 hover:bg-zinc-700 transition-colors"
+            >
+              🍂 白+绿小件
+            </button>
+            {filter !== 'all' && (
+              <button
+                onClick={() => quickSelect('filter')}
+                className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-900/40 border border-amber-700/50 text-amber-300 hover:bg-amber-800/40 transition-colors"
+              >
+                🔎 当前筛选页
+              </button>
+            )}
+            <button
+              onClick={() => setMulti(new Set())}
+              className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-zinc-900 border border-zinc-700 text-zinc-500 hover:text-zinc-300 transition-colors"
+            >
+              清空选择
             </button>
           </div>
         )}
